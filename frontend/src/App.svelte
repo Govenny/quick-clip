@@ -30,6 +30,7 @@
     let expanded = {};
     let showMenu = false;
     let showSettings = false;
+    let searchInput = null;
 
     // 3 个常用槽位状态 (Slot 1, 2, 3)
     let capsuleSlots = [
@@ -381,6 +382,18 @@
         EventsOn("update-content", contentEventListener);
         EventsOn("window-shown", async () => {
             isProcessingPaste = false;
+            searchQuery = "";
+            // 唤醒时彻底释放任何先前遗留的旧焦点，防止回车误触上次点击的词条
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+            await tick();
+            // 聚焦到顶层搜索输入框，确保回车事件正确由搜索框及快捷键机制接收
+            if (!showSettings && !showTextInput && !showDirInput && !showDeleteConfirm && !showSlotConfirm) {
+                if (searchInput && typeof searchInput.focus === 'function') {
+                    searchInput.focus();
+                }
+            }
             await loadSuggestions();
         });
     });
@@ -600,6 +613,9 @@
         if (!slot || slot.type === 'empty' || !slot.item) return;
         if (isProcessingPaste) return;
         isProcessingPaste = true;
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+        }
         const item = slot.item;
         if (item.id) {
             RecordItemUsage(item.id);
@@ -625,6 +641,9 @@
         if (!result) return;
         if (isProcessingPaste) return;
         isProcessingPaste = true;
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+        }
         if (result && result.id) {
             RecordItemUsage(result.id);
         }
@@ -783,7 +802,7 @@
     {:else}
         <div class="sticky-header">
             <div class="header-row">
-                <button class="paste-toggle" class:active={autoPaste} on:click={() => { autoPaste = !autoPaste; }} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); autoPaste = !autoPaste; } }}>
+                <button class="paste-toggle" class:active={autoPaste} on:click={() => { autoPaste = !autoPaste; if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur(); if (searchInput) searchInput.focus(); }} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); autoPaste = !autoPaste; } }}>
                     <span class="toggle-text">
                         <span class="toggle-label">{autoPaste ? 'Auto Paste' : 'Not Paste'}</span>
                     </span>
@@ -797,6 +816,7 @@
                         type="search" 
                         class="search-input" 
                         placeholder="Search keys..." 
+                        bind:this={searchInput}
                         bind:value={searchQuery}
                         on:keydown={handleSearchKeydown}
                     >
@@ -1102,8 +1122,14 @@
         width: 100%;
         box-sizing: border-box;
         text-align: left;
+        outline: none;
         user-select: none;
         transition: all 0.18s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .slot-item:focus,
+    .slot-item:focus-visible {
+        outline: none !important;
     }
 
     /* 手动固定项 (Pinned): 纯净白底、实体高光微光、细线边框、图钉图标 */

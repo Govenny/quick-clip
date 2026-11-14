@@ -542,7 +542,7 @@
 
                 <div class="about-card" in:fade={{ duration: 140 }}>
                     <div class="about-name">Quick-Clip</div>
-                    <div class="about-meta">版本 1.2.0 · 本地安全</div>
+                    <div class="about-meta">版本 2.0.0 · 本地安全</div>
                     <div class="about-desc">轻量、极速、场景自学习的桌面剪贴板工具</div>
                 </div>
             {/if}

@@ -27,6 +27,10 @@
 		if (node && node.id) {
 			RecordItemUsage(node.id);
 		}
+		// 复制后立即主动释放可能残留的焦点，坚决杜绝回车误触发此词条
+		if (document.activeElement && typeof document.activeElement.blur === 'function') {
+			document.activeElement.blur();
+		}
 		const content = typeof text === "string" ? text : JSON.stringify(text ?? "");
 		navigator.clipboard.writeText(content).then(() => {
 			copied = true;
@@ -44,14 +48,6 @@
 				HideAndRestore();
 			}
 		});
-	}
-
-	function handleKeyCopy(e, text) {
-		if (e.key === "Enter" || e.key === " ") {
-			e.preventDefault();
-			e.stopPropagation();
-			copyToClipboard(text);
-		}
 	}
 
 	// --- 核心拖拽逻辑 (基于唯一 node.id) ---
@@ -189,7 +185,8 @@
 			</ul>
 		{/if}
 	{:else}
-		<!-- 文本节点行 -->
+		<!-- 文本节点行 (无键盘焦点，点击复制并彻底释放焦点，回车事件直接由搜索框与快捷键接管) -->
+		<!-- svelte-ignore a11y-click-events-have-key-events -->
 		<div
 			class="item-line"
 			draggable="true"
@@ -202,10 +199,7 @@
 			on:dragend={handleDragEnd}
 			on:drop={handleDrop}
 			on:click={() => copyToClipboard(node.value)}
-			on:keydown={(e) => handleKeyCopy(e, node.value)}
 			on:contextmenu={handleContextMenu}
-			role="button"
-			tabindex="0"
 			title={typeof node.value === "string" ? node.value : ""}
 		>
 			<span class="item-key" title={node.name}>{node.name}</span>
@@ -248,8 +242,17 @@
 		font-size: var(--app-font-size, 13px);
 		color: #333;
 		text-align: left;
+		outline: none;
+		user-select: none;
 		box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.045);
 		transition: background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+	}
+
+	.folder-btn:focus,
+	.item-line:focus,
+	.folder-btn:focus-visible,
+	.item-line:focus-visible {
+		outline: none;
 	}
 
 	.dragging {
