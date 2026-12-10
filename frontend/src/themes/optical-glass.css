@@ -1,0 +1,550 @@
+/* 澄境液玻主题：空气网格底色、同心白卡片、浮动玻璃控件、墨黑胶囊与克制翠绿确认信号 */
+:root[data-theme="optical-glass"] {
+    /* 基础与排版 */
+    --theme-color-scheme: light;
+    --app-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC",
+        "HarmonyOS Sans", "Segoe UI", sans-serif;
+    --text-primary: #111114;
+    --text-strong: #111114;
+    --text-secondary: #63636a;
+    --text-muted: #9c9ca3;
+    --accent-color: #111114;
+    --accent-contrast: #ffffff;
+    --accent-hover-border: #111114;
+    --success-color: #1a9e6f;
+    --danger-solid-bg: #d9480f;
+    --danger-solid-text: #ffffff;
+    --danger-solid-border: #b83b0b;
+
+    /* 应用外壳与顶栏（Layer 0 空气网格 + Layer 2 柔和顶栏边缘模糊） */
+    --app-bg: rgba(243, 244, 246, 0.94);
+    --app-backdrop: blur(28px) saturate(1.25);
+    --app-border: rgba(255, 255, 255, 0.85);
+    --app-radius: 16px;
+    --app-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 12px 32px rgba(17, 17, 20, 0.14);
+    --header-bg: transparent;
+    --header-backdrop: blur(18px) saturate(1.3);
+    --header-border: transparent;
+    --header-shadow: none;
+    --divider-subtle: rgba(17, 17, 20, 0.07);
+
+    /* 常用槽位 / 同心内嵌块 */
+    --tag-text: #63636a;
+    --tag-bg: #f4f4f6;
+    --tag-border: transparent;
+    --tag-shadow: none;
+    --slot-radius: 11px;
+    --slot-pinned-bg: #ffffff;
+    --slot-pinned-border: rgba(17, 17, 20, 0.09);
+    --slot-pinned-text: #111114;
+    --slot-pinned-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 6px rgba(17, 17, 20, 0.04);
+    --slot-pinned-hover-bg: #ffffff;
+    --slot-pinned-hover-border: rgba(17, 17, 20, 0.18);
+    --slot-pinned-hover-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 12px rgba(17, 17, 20, 0.07);
+    --slot-auto-bg: #f4f4f6;
+    --slot-auto-border: transparent;
+    --slot-auto-text: #111114;
+    --slot-auto-shadow: none;
+    --slot-auto-hover-bg: #ebecef;
+    --slot-auto-hover-border: rgba(17, 17, 20, 0.08);
+    --slot-auto-hover-text: #111114;
+    --slot-auto-hover-shadow: none;
+    --slot-empty-bg: rgba(244, 244, 246, 0.55);
+    --slot-empty-border: rgba(17, 17, 20, 0.12);
+    --slot-empty-badge-border: rgba(17, 17, 20, 0.12);
+
+    /* 快捷键徽标 */
+    --kbd-border: rgba(17, 17, 20, 0.08);
+    --kbd-border-bottom: rgba(17, 17, 20, 0.12);
+    --kbd-bg: rgba(255, 255, 255, 0.92);
+    --kbd-text: #63636a;
+    --kbd-shadow: none;
+    --kbd-pinned-border: transparent;
+    --kbd-pinned-border-bottom: transparent;
+    --kbd-pinned-text: #ffffff;
+
+    /* 浮动玻璃控件：搜索框、圆形按钮、粘贴切换开关、滚动条、搜索结果 */
+    --input-border: rgba(255, 255, 255, 0.92);
+    --input-bg: rgba(255, 255, 255, 0.76);
+    --input-text: #111114;
+    --input-placeholder: #9c9ca3;
+    --input-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 10px rgba(17, 17, 20, 0.06);
+    --input-focus-bg: rgba(255, 255, 255, 0.92);
+    --input-focus-border: rgba(17, 17, 20, 0.24);
+    --input-focus-shadow:
+        inset 0 1px 0 #ffffff,
+        0 0 0 2px rgba(17, 17, 20, 0.08),
+        0 4px 14px rgba(17, 17, 20, 0.08);
+    --icon-btn-bg: rgba(255, 255, 255, 0.78);
+    --icon-btn-border: rgba(255, 255, 255, 0.92);
+    --icon-btn-color: #111114;
+    --icon-btn-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 8px rgba(17, 17, 20, 0.06);
+    --icon-btn-hover-bg: rgba(255, 255, 255, 0.94);
+    --icon-btn-hover-border: #ffffff;
+    --icon-btn-hover-color: #111114;
+    --icon-btn-hover-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 12px rgba(17, 17, 20, 0.1);
+    --paste-toggle-bg: rgba(255, 255, 255, 0.78);
+    --paste-toggle-border: rgba(255, 255, 255, 0.92);
+    --paste-toggle-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 8px rgba(17, 17, 20, 0.06);
+    --paste-toggle-hover-bg: rgba(255, 255, 255, 0.94);
+    --paste-toggle-hover-border: #ffffff;
+    --paste-toggle-hover-shadow:
+        inset 0 1px 0 #ffffff,
+        0 4px 12px rgba(17, 17, 20, 0.09);
+    --paste-toggle-focus-shadow: 0 0 0 2px rgba(17, 17, 20, 0.14);
+    --paste-toggle-label: #63636a;
+    --paste-toggle-active-label: #111114;
+    --paste-toggle-track: rgba(17, 17, 20, 0.14);
+    --paste-toggle-active-track: #111114;
+    --paste-toggle-dot: #ffffff;
+    --paste-toggle-dot-shadow: 0 1px 2px rgba(17, 17, 20, 0.16);
+    --paste-toggle-active-dot: #ffffff;
+    --paste-toggle-active-dot-shadow: 0 1px 2px rgba(17, 17, 20, 0.22);
+    --scrollbar-thumb: rgba(17, 17, 20, 0.08);
+    --scrollbar-thumb-hover-container: rgba(17, 17, 20, 0.16);
+    --scrollbar-thumb-hover: rgba(17, 17, 20, 0.26);
+    --empty-state-text: #9c9ca3;
+    --search-overlay-bg: rgba(255, 255, 255, 0.91);
+    --search-item-border: rgba(17, 17, 20, 0.06);
+    --search-item-hover-bg: #f4f4f6;
+    --search-item-hover-shadow: none;
+    --search-path-text: #9c9ca3;
+    --search-name-text: #111114;
+
+    /* 浮动菜单与右键菜单 */
+    --menu-bg: rgba(255, 255, 255, 0.84);
+    --submenu-bg: rgba(255, 255, 255, 0.92);
+    --menu-backdrop: blur(24px) saturate(1.45);
+    --menu-border: rgba(255, 255, 255, 0.92);
+    --menu-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 12px 30px rgba(17, 17, 20, 0.12);
+    --menu-item-text: #111114;
+    --menu-item-hover-bg: rgba(17, 17, 20, 0.06);
+    --menu-item-hover-text: #111114;
+    --menu-item-hover-shadow: none;
+    --menu-divider: rgba(17, 17, 20, 0.07);
+    --submenu-badge-text: #63636a;
+    --submenu-badge-bg: #f4f4f6;
+    --submenu-badge-border: rgba(17, 17, 20, 0.08);
+    --submenu-status-text: #63636a;
+
+    /* 树形节点（Layer 1 实底列表卡片与同心内块） */
+    --tree-item-radius: 10px;
+    --tree-item-text: #111114;
+    --tree-item-divider: rgba(17, 17, 20, 0.07);
+    --tree-dragging-bg: #ebecef;
+    --tree-drop-inside-bg: rgba(17, 17, 20, 0.08);
+    --tree-drop-inside-text: #111114;
+    --tree-drop-line: #111114;
+    --tree-item-hover-bg: #f4f4f6;
+    --tree-item-hover-shadow: none;
+    --tree-item-hover-text: #111114;
+    --tree-folder-text: #111114;
+    --tree-folder-bg: #f4f4f6;
+    --tree-folder-shadow: none;
+    --tree-folder-hover-bg: #ebecef;
+    --tree-folder-hover-shadow: none;
+    --tree-chevron-color: #9c9ca3;
+    --tree-chevron-expanded: #111114;
+    --tree-chevron-hover: #111114;
+    --tree-folder-icon: #63636a;
+    --tree-folder-icon-fill: rgba(17, 17, 20, 0.05);
+    --tree-folder-icon-open: #111114;
+    --tree-folder-icon-open-fill: rgba(17, 17, 20, 0.1);
+    --tree-folder-icon-hover: #111114;
+    --tree-folder-icon-hover-fill: rgba(17, 17, 20, 0.12);
+    --tree-key-text: #111114;
+    --multiline-border: transparent;
+    --multiline-bg: #f4f4f6;
+    --multiline-text: #63636a;
+    --tree-guide-line: rgba(17, 17, 20, 0.08);
+    --tree-drag-handle: #9c9ca3;
+    --tree-drag-handle-hover: #111114;
+
+    /* 弹窗 */
+    --modal-overlay-bg: rgba(243, 244, 246, 0.54);
+    --modal-overlay-backdrop: blur(10px) saturate(1.15);
+    --modal-bg: rgba(255, 255, 255, 0.94);
+    --modal-backdrop: blur(24px) saturate(1.25);
+    --modal-border: rgba(255, 255, 255, 0.95);
+    --modal-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 16px 40px rgba(17, 17, 20, 0.14);
+    --modal-title-text: #111114;
+    --modal-message-text: #63636a;
+    --modal-input-bg: #f4f4f6;
+    --modal-input-border: rgba(17, 17, 20, 0.06);
+    --modal-input-text: #111114;
+    --modal-input-focus-bg: #ffffff;
+    --modal-input-focus-border: rgba(17, 17, 20, 0.28);
+    --modal-divider: rgba(17, 17, 20, 0.07);
+    --modal-footer-bg: #f4f4f6;
+    --modal-footer-border: rgba(17, 17, 20, 0.07);
+    --btn-cancel-bg: #f4f4f6;
+    --btn-cancel-text: #63636a;
+    --btn-cancel-border: transparent;
+    --btn-cancel-hover-bg: #e9eaee;
+    --btn-cancel-hover-text: #111114;
+    --btn-cancel-hover-border: transparent;
+    --btn-danger-bg: rgba(217, 72, 15, 0.1);
+    --btn-danger-text: #d9480f;
+    --btn-danger-border: rgba(217, 72, 15, 0.22);
+    --btn-primary-bg: rgba(17, 17, 20, 0.92);
+    --btn-primary-text: #ffffff;
+    --btn-primary-border: transparent;
+
+    /* 设置页与主题选择器 */
+    --settings-header-bg: transparent;
+    --settings-header-border: transparent;
+    --settings-btn-bg: rgba(255, 255, 255, 0.78);
+    --settings-btn-border: rgba(255, 255, 255, 0.92);
+    --settings-btn-text: #111114;
+    --settings-btn-hover-bg: rgba(255, 255, 255, 0.95);
+    --settings-btn-hover-text: #111114;
+    --settings-btn-hover-border: #ffffff;
+    --settings-title-text: #111114;
+    --settings-tabs-bg: rgba(255, 255, 255, 0.78);
+    --settings-tab-text: #63636a;
+    --settings-tab-hover-text: #111114;
+    --settings-tab-active-bg: rgba(17, 17, 20, 0.92);
+    --settings-tab-active-text: #ffffff;
+    --settings-tab-active-shadow: 0 2px 8px rgba(17, 17, 20, 0.18);
+    --settings-scrollbar-thumb: rgba(17, 17, 20, 0.12);
+    --settings-card-bg: rgba(255, 255, 255, 0.91);
+    --settings-card-border: rgba(255, 255, 255, 0.92);
+    --settings-card-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 20px rgba(17, 17, 20, 0.05);
+    --settings-tag-bg: #f4f4f6;
+    --settings-tag-text: #63636a;
+    --settings-divider: rgba(17, 17, 20, 0.07);
+    --slider-track-bg: rgba(17, 17, 20, 0.12);
+    --slider-dot-bg: #9c9ca3;
+    --slider-dot-hover: #63636a;
+    --slider-dot-active: #111114;
+    --slider-thumb-bg: #ffffff;
+    --slider-thumb-shadow:
+        0 2px 6px rgba(17, 17, 20, 0.18),
+        0 0 0 1px rgba(17, 17, 20, 0.06);
+    --slider-thumb-core: #111114;
+    --slider-label-text: #63636a;
+    --slider-label-active: #111114;
+    --preview-bg: #f4f4f6;
+    --preview-border: transparent;
+    --preview-text: #111114;
+    --preview-badge-bg: rgba(17, 17, 20, 0.07);
+    --preview-badge-text: #111114;
+    --range-accent: #111114;
+    --range-val-text: #63636a;
+    --select-bg: #f4f4f6;
+    --select-border: transparent;
+    --select-text: #111114;
+    --select-hover-bg: #ebecef;
+    --select-hover-border: rgba(17, 17, 20, 0.08);
+    --select-focus-border: rgba(17, 17, 20, 0.3);
+    --select-option-bg: #ffffff;
+    --select-option-text: #111114;
+    --conflict-border: rgba(217, 72, 15, 0.65);
+    --conflict-bg: rgba(217, 72, 15, 0.08);
+    --conflict-text: #d9480f;
+    --conflict-shadow: 0 0 0 1px rgba(217, 72, 15, 0.22);
+    --conflict-banner-bg: rgba(217, 72, 15, 0.08);
+    --conflict-banner-border: rgba(217, 72, 15, 0.22);
+    --conflict-msg-text: #d9480f;
+    --switch-track-bg: rgba(17, 17, 20, 0.15);
+    --switch-thumb-bg: #ffffff;
+    --switch-thumb-shadow: 0 1px 3px rgba(17, 17, 20, 0.18);
+    --switch-checked-bg: #111114;
+    --about-bg: rgba(255, 255, 255, 0.91);
+    --about-border: rgba(255, 255, 255, 0.92);
+    --theme-card-bg: #f4f4f6;
+    --theme-card-border: transparent;
+    --theme-card-hover-bg: #ebecef;
+    --theme-card-hover-border: rgba(17, 17, 20, 0.08);
+    --theme-card-active-bg: #ffffff;
+    --theme-card-active-border: #111114;
+    --theme-card-active-ring: rgba(17, 17, 20, 0.12);
+}
+
+/* --- Layer 0：四点低对比度空气网格底色 --- */
+:root[data-theme="optical-glass"] .app-container {
+    background:
+        radial-gradient(circle at 14% 8%, rgba(228, 236, 244, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 88% 18%, rgba(241, 238, 234, 0.9) 0%, transparent 48%),
+        radial-gradient(circle at 84% 92%, rgba(227, 240, 234, 0.88) 0%, transparent 50%),
+        rgba(243, 244, 246, 0.94);
+}
+
+/* --- Layer 2：无硬分割线的柔性滚动边缘顶栏 + 胶囊/圆形玻璃控件 --- */
+:root[data-theme="optical-glass"] .sticky-header {
+    background: linear-gradient(
+        180deg,
+        rgba(243, 244, 246, 0.88) 0%,
+        rgba(243, 244, 246, 0.56) 72%,
+        rgba(243, 244, 246, 0.04) 100%
+    );
+    padding: 10px 12px 6px;
+}
+
+:root[data-theme="optical-glass"] .header-row {
+    height: 32px;
+    gap: 8px;
+}
+
+:root[data-theme="optical-glass"] .search-input {
+    height: 32px;
+    border-radius: 9999px;
+    padding: 0 12px;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+}
+
+:root[data-theme="optical-glass"] .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+}
+
+:root[data-theme="optical-glass"] .paste-toggle {
+    height: 32px;
+    border-radius: 9999px;
+    padding: 2px 8px 2px 6px;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* --- Layer 1：常用槽位白卡片与同心内嵌块 --- */
+:root[data-theme="optical-glass"] .suggestion-bar-vertical {
+    background: rgba(255, 255, 255, 0.91);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    padding: 8px;
+    margin-top: 8px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 6px 18px rgba(17, 17, 20, 0.05);
+}
+
+:root[data-theme="optical-glass"] .suggestion-tag {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+:root[data-theme="optical-glass"] .slot-badge {
+    border-radius: 9999px;
+    padding: 2.5px 7.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="optical-glass"] .slot-item.pinned .slot-badge.shortcut-badge,
+:root[data-theme="optical-glass"] .slot-item.pinned .slot-badge.enter-badge {
+    background: rgba(17, 17, 20, 0.9);
+    color: #ffffff;
+    border: none;
+    box-shadow: none;
+}
+
+/* --- Layer 1：主体列表卡片与搜索结果卡片 --- */
+:root[data-theme="optical-glass"] .content-scrollable {
+    padding: 6px 12px 12px;
+}
+
+:root[data-theme="optical-glass"] .tree-root {
+    background: rgba(255, 255, 255, 0.91);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 20px rgba(17, 17, 20, 0.05);
+}
+
+:root[data-theme="optical-glass"] .tree-root > .tree-item:last-child > .item-line {
+    box-shadow: none;
+}
+
+:root[data-theme="optical-glass"] .folder-btn {
+    border-radius: 11px;
+    padding: 4px 10px;
+    margin: 2px 0;
+    font-weight: 600;
+}
+
+:root[data-theme="optical-glass"] .item-line {
+    border-radius: 10px;
+    padding: 3px 10px;
+}
+
+:root[data-theme="optical-glass"] .multiline-indicator {
+    border-radius: 9999px;
+    padding: 1px 7px;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="optical-glass"] .copied-indicator {
+    background: rgba(26, 158, 111, 0.11);
+    color: #1a9e6f;
+    padding: 1px 8px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+:root[data-theme="optical-glass"] .search-results-overlay {
+    background: rgba(255, 255, 255, 0.91);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    padding: 6px;
+    min-height: auto;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 20px rgba(17, 17, 20, 0.05);
+}
+
+:root[data-theme="optical-glass"] .search-result-item {
+    border-radius: 11px;
+    padding: 8px 12px;
+}
+
+/* --- 浮动菜单与弹窗同心圆角 --- */
+:root[data-theme="optical-glass"] .dropdown-menu,
+:root[data-theme="optical-glass"] .context-menu,
+:root[data-theme="optical-glass"] .submenu {
+    border-radius: 16px;
+    padding: 5px;
+}
+
+:root[data-theme="optical-glass"] .dropdown-menu button,
+:root[data-theme="optical-glass"] .menu-item {
+    border-radius: 10px;
+}
+
+:root[data-theme="optical-glass"] .modal-box {
+    border-radius: 22px;
+}
+
+:root[data-theme="optical-glass"] .modal-box.compact {
+    padding: 12px;
+}
+
+:root[data-theme="optical-glass"] .modal-box.compact input {
+    border-radius: 12px;
+}
+
+:root[data-theme="optical-glass"] .btn {
+    border-radius: 9999px;
+    padding: 7px 16px;
+    font-weight: 550;
+}
+
+:root[data-theme="optical-glass"] .btn-primary {
+    background: rgba(17, 17, 20, 0.9);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+:root[data-theme="optical-glass"] .btn-primary:hover {
+    background: #111114;
+    border-color: transparent;
+}
+
+/* --- 设置页结构与视觉密度 --- */
+:root[data-theme="optical-glass"] .settings-header {
+    height: 46px;
+    padding: 0 14px;
+    background: linear-gradient(
+        180deg,
+        rgba(243, 244, 246, 0.86) 0%,
+        rgba(243, 244, 246, 0) 100%
+    );
+}
+
+:root[data-theme="optical-glass"] .back-btn {
+    border-radius: 9999px;
+    padding: 5px 12px;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 8px rgba(17, 17, 20, 0.06);
+}
+
+:root[data-theme="optical-glass"] .header-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+:root[data-theme="optical-glass"] .segmented-tabs {
+    border-radius: 9999px;
+    padding: 3px;
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 10px rgba(17, 17, 20, 0.06);
+}
+
+:root[data-theme="optical-glass"] .tab-btn {
+    border-radius: 9999px;
+    padding: 6px 0;
+}
+
+:root[data-theme="optical-glass"] .setting-card,
+:root[data-theme="optical-glass"] .about-card {
+    border-radius: 22px;
+    padding: 16px;
+}
+
+:root[data-theme="optical-glass"] .setting-tag {
+    border-radius: 9999px;
+    padding: 2px 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="optical-glass"] .theme-card {
+    border-radius: 12px;
+    padding: 7px;
+}
+
+:root[data-theme="optical-glass"] .theme-preview {
+    border-radius: 8px;
+}
+
+:root[data-theme="optical-glass"] .sample-preview {
+    border-radius: 12px;
+}
+
+:root[data-theme="optical-glass"] .sample-badge {
+    border-radius: 9999px;
+    padding: 1px 7px;
+}
+
+:root[data-theme="optical-glass"] .styled-select {
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+
+:root[data-theme="optical-glass"] .range-val {
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="optical-glass"] .conflict-alert-banner {
+    border-radius: 12px;
+}

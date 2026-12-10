@@ -10,6 +10,8 @@
 import './default.css';
 import './dark.css';
 import './warm.css';
+import './optical-glass.css';
+import './silver-film.css';
 
 import { writable } from 'svelte/store';
 import { WindowSetDarkTheme, WindowSetLightTheme } from '../../wailsjs/runtime/runtime';
@@ -61,6 +63,36 @@ export const THEMES = [
             accent: '#c26d2d',
             text: '#3c3128',
             muted: '#a09382',
+        },
+    },
+    {
+        id: 'optical-glass',
+        name: '澄境液玻',
+        description: '空气网格底色、同心白卡片、墨黑胶囊与克制翠绿信号',
+        colorScheme: 'light',
+        preview: {
+            bg: 'linear-gradient(135deg, #e4ecf4 0%, #f3f4f6 52%, #e3f0ea 100%)',
+            header: 'rgba(255, 255, 255, 0.78)',
+            surface: '#ffffff',
+            border: 'rgba(17, 17, 20, 0.1)',
+            accent: '#111114',
+            text: '#111114',
+            muted: '#63636a',
+        },
+    },
+    {
+        id: 'silver-film',
+        name: '银盐相纸',
+        description: '暖白相纸底色、哑光黑机身顶盖、胶片盒鲜绿与刻度红标',
+        colorScheme: 'light',
+        preview: {
+            bg: '#f4f2ec',
+            header: '#161616',
+            surface: '#eae7df',
+            border: '#d6d2c8',
+            accent: '#00995a',
+            text: '#121212',
+            muted: '#8a8883',
         },
     },
 ];

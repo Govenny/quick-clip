@@ -1,0 +1,567 @@
+/* 银盐相纸主题：暖白相纸底色、哑光黑机械顶盖与滚花、胶片盒鲜绿结构块、刻度红标与无毛刺平涂质感 */
+:root[data-theme="silver-film"] {
+    /* 基础与排版（中文走系统黑体/苹方，绝不混入等宽字体） */
+    --theme-color-scheme: light;
+    --app-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans", "Segoe UI", sans-serif;
+    --text-primary: #121212;
+    --text-strong: #121212;
+    --text-secondary: #4a4a47;
+    --text-muted: #8a8883;
+    --accent-color: #00995a;
+    --accent-contrast: #ffffff;
+    --accent-hover-border: #007f4a;
+    --success-color: #00995a;
+    --danger-solid-bg: #e5002d;
+    --danger-solid-text: #ffffff;
+    --danger-solid-border: #c20026;
+
+    /* 禁止玻璃模糊与彩色阴影 */
+    --app-backdrop: none;
+    --header-backdrop: none;
+    --menu-backdrop: none;
+    --modal-overlay-backdrop: none;
+    --modal-backdrop: none;
+
+    /* 应用外壳与顶栏 */
+    --app-bg: #f4f2ec;
+    --app-border: #d6d2c8;
+    --app-radius: 10px;
+    --app-shadow: 0 8px 24px rgba(18, 18, 18, 0.14);
+    --header-bg: #f4f2ec;
+    --header-border: transparent;
+    --header-shadow: none;
+    --divider-subtle: #d6d2c8;
+
+    /* 哑光黑机身顶盖上的控件（搜索框、快门式圆形按钮、粘贴模式开关） */
+    --input-border: #3a3a37;
+    --input-bg: #232323;
+    --input-text: #f2f2ee;
+    --input-placeholder: #8a8883;
+    --input-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    --input-focus-bg: #232323;
+    --input-focus-border: #00995a;
+    --input-focus-shadow: 0 0 0 1px #00995a;
+    --icon-btn-bg: #161616;
+    --icon-btn-border: #bdbdb6;
+    --icon-btn-color: #f2f2ee;
+    --icon-btn-shadow: inset 0 0 0 1.5px #161616;
+    --icon-btn-hover-bg: #232323;
+    --icon-btn-hover-border: #f2f2ee;
+    --icon-btn-hover-color: #ffffff;
+    --icon-btn-hover-shadow: inset 0 0 0 1.5px #232323;
+    --paste-toggle-bg: #232323;
+    --paste-toggle-border: #3a3a37;
+    --paste-toggle-shadow: none;
+    --paste-toggle-hover-bg: #2d2d2b;
+    --paste-toggle-hover-border: #4a4a47;
+    --paste-toggle-hover-shadow: none;
+    --paste-toggle-focus-shadow: 0 0 0 1px #00995a;
+    --paste-toggle-label: #bdbdb6;
+    --paste-toggle-active-label: #f2f2ee;
+    --paste-toggle-track: #4a4a47;
+    --paste-toggle-active-track: #00995a;
+    --paste-toggle-dot: #f2f2ee;
+    --paste-toggle-dot-shadow: none;
+    --paste-toggle-active-dot: #ffffff;
+    --paste-toggle-active-dot-shadow: none;
+
+    /* 常用槽位 / 胶片盒绿标签 + 对焦框与片边帧号 */
+    --tag-text: #ffffff;
+    --tag-bg: #00995a;
+    --tag-border: transparent;
+    --tag-shadow: none;
+    --slot-radius: 3px;
+    --slot-pinned-bg: #f4f2ec;
+    --slot-pinned-border: transparent;
+    --slot-pinned-text: #121212;
+    --slot-pinned-shadow: none;
+    --slot-pinned-hover-bg: #eae7df;
+    --slot-pinned-hover-border: transparent;
+    --slot-pinned-hover-shadow: none;
+    --slot-auto-bg: #eae7df;
+    --slot-auto-border: #d6d2c8;
+    --slot-auto-text: #121212;
+    --slot-auto-shadow: none;
+    --slot-auto-hover-bg: #e2dfd5;
+    --slot-auto-hover-border: #bdbdb6;
+    --slot-auto-hover-text: #121212;
+    --slot-auto-hover-shadow: none;
+    --slot-empty-bg: transparent;
+    --slot-empty-border: #d6d2c8;
+    --slot-empty-badge-border: #d6d2c8;
+
+    /* 帧号 / 快捷键徽标 */
+    --kbd-border: #d6d2c8;
+    --kbd-border-bottom: #bdbdb6;
+    --kbd-bg: #f4f2ec;
+    --kbd-text: #4a4a47;
+    --kbd-shadow: none;
+    --kbd-pinned-border: #00995a;
+    --kbd-pinned-border-bottom: #00995a;
+    --kbd-pinned-text: #00995a;
+
+    /* 滚动条与搜索结果 */
+    --scrollbar-thumb: rgba(18, 18, 18, 0.14);
+    --scrollbar-thumb-hover-container: rgba(18, 18, 18, 0.24);
+    --scrollbar-thumb-hover: rgba(18, 18, 18, 0.36);
+    --empty-state-text: #8a8883;
+    --search-overlay-bg: #f4f2ec;
+    --search-item-border: #d6d2c8;
+    --search-item-hover-bg: #eae7df;
+    --search-item-hover-shadow: inset 2px 0 0 #00995a;
+    --search-path-text: #8a8883;
+    --search-name-text: #121212;
+
+    /* 菜单与右键菜单 */
+    --menu-bg: #f4f2ec;
+    --submenu-bg: #f4f2ec;
+    --menu-border: #d6d2c8;
+    --menu-shadow: 0 8px 20px rgba(18, 18, 18, 0.12);
+    --menu-item-text: #121212;
+    --menu-item-hover-bg: #eae7df;
+    --menu-item-hover-text: #121212;
+    --menu-item-hover-shadow: inset 2px 0 0 #00995a;
+    --menu-divider: #d6d2c8;
+    --submenu-badge-text: #4a4a47;
+    --submenu-badge-bg: #eae7df;
+    --submenu-badge-border: #d6d2c8;
+    --submenu-status-text: #8a8883;
+
+    /* 树形列表 */
+    --tree-item-radius: 2px;
+    --tree-item-text: #121212;
+    --tree-item-divider: #d6d2c8;
+    --tree-dragging-bg: #eae7df;
+    --tree-drop-inside-bg: rgba(0, 153, 90, 0.12);
+    --tree-drop-inside-text: #121212;
+    --tree-drop-line: #00995a;
+    --tree-item-hover-bg: #eae7df;
+    --tree-item-hover-shadow: inset 2px 0 0 #00995a, inset 0 -1px 0 #d6d2c8;
+    --tree-item-hover-text: #121212;
+    --tree-folder-text: #121212;
+    --tree-folder-bg: #eae7df;
+    --tree-folder-shadow: none;
+    --tree-folder-hover-bg: #e2dfd5;
+    --tree-folder-hover-shadow: none;
+    --tree-chevron-color: #8a8883;
+    --tree-chevron-expanded: #00995a;
+    --tree-chevron-hover: #121212;
+    --tree-folder-icon: #4a4a47;
+    --tree-folder-icon-fill: rgba(18, 18, 18, 0.04);
+    --tree-folder-icon-open: #00995a;
+    --tree-folder-icon-open-fill: rgba(0, 153, 90, 0.12);
+    --tree-folder-icon-hover: #121212;
+    --tree-folder-icon-hover-fill: rgba(18, 18, 18, 0.08);
+    --tree-key-text: #121212;
+    --multiline-border: #d6d2c8;
+    --multiline-bg: #eae7df;
+    --multiline-text: #4a4a47;
+    --tree-guide-line: #d6d2c8;
+    --tree-drag-handle: #8a8883;
+    --tree-drag-handle-hover: #121212;
+
+    /* 弹窗 */
+    --modal-overlay-bg: rgba(18, 18, 18, 0.28);
+    --modal-bg: #f4f2ec;
+    --modal-border: #d6d2c8;
+    --modal-shadow: 0 12px 32px rgba(18, 18, 18, 0.18);
+    --modal-title-text: #121212;
+    --modal-message-text: #4a4a47;
+    --modal-input-bg: #eae7df;
+    --modal-input-border: #d6d2c8;
+    --modal-input-text: #121212;
+    --modal-input-focus-bg: #ffffff;
+    --modal-input-focus-border: #00995a;
+    --modal-divider: #d6d2c8;
+    --modal-footer-bg: #eae7df;
+    --modal-footer-border: #d6d2c8;
+    --btn-cancel-bg: #eae7df;
+    --btn-cancel-text: #4a4a47;
+    --btn-cancel-border: #d6d2c8;
+    --btn-cancel-hover-bg: #e2dfd5;
+    --btn-cancel-hover-text: #121212;
+    --btn-cancel-hover-border: #bdbdb6;
+    --btn-danger-bg: rgba(229, 0, 45, 0.1);
+    --btn-danger-text: #e5002d;
+    --btn-danger-border: rgba(229, 0, 45, 0.35);
+    --btn-primary-bg: #00995a;
+    --btn-primary-text: #ffffff;
+    --btn-primary-border: #00995a;
+
+    /* 设置页与规格表卡片 */
+    --settings-header-bg: #f4f2ec;
+    --settings-header-border: #d6d2c8;
+    --settings-btn-bg: #eae7df;
+    --settings-btn-border: #d6d2c8;
+    --settings-btn-text: #121212;
+    --settings-btn-hover-bg: #e2dfd5;
+    --settings-btn-hover-text: #121212;
+    --settings-btn-hover-border: #bdbdb6;
+    --settings-title-text: #121212;
+    --settings-tabs-bg: transparent;
+    --settings-tab-text: #8a8883;
+    --settings-tab-hover-text: #121212;
+    --settings-tab-active-bg: transparent;
+    --settings-tab-active-text: #121212;
+    --settings-tab-active-shadow: none;
+    --settings-scrollbar-thumb: rgba(18, 18, 18, 0.16);
+    --settings-card-bg: #f4f2ec;
+    --settings-card-border: #d6d2c8;
+    --settings-card-shadow: none;
+    --settings-tag-bg: #eae7df;
+    --settings-tag-text: #4a4a47;
+    --settings-divider: #d6d2c8;
+    --slider-track-bg: #d6d2c8;
+    --slider-dot-bg: #bdbdb6;
+    --slider-dot-hover: #4a4a47;
+    --slider-dot-active: #121212;
+    --slider-thumb-bg: #161616;
+    --slider-thumb-shadow: 0 0 0 2px #f4f2ec, 0 0 0 3px #161616;
+    --slider-thumb-core: #f2f2ee;
+    --slider-label-text: #8a8883;
+    --slider-label-active: #121212;
+    --preview-bg: #eae7df;
+    --preview-border: #d6d2c8;
+    --preview-text: #121212;
+    --preview-badge-bg: #00995a;
+    --preview-badge-text: #ffffff;
+    --range-accent: #00995a;
+    --range-val-text: #4a4a47;
+    --select-bg: #eae7df;
+    --select-border: #d6d2c8;
+    --select-text: #121212;
+    --select-hover-bg: #e2dfd5;
+    --select-hover-border: #bdbdb6;
+    --select-focus-border: #00995a;
+    --select-option-bg: #f4f2ec;
+    --select-option-text: #121212;
+    --conflict-border: #e5002d;
+    --conflict-bg: rgba(229, 0, 45, 0.08);
+    --conflict-text: #e5002d;
+    --conflict-shadow: 0 0 0 1px rgba(229, 0, 45, 0.25);
+    --conflict-banner-bg: rgba(229, 0, 45, 0.08);
+    --conflict-banner-border: rgba(229, 0, 45, 0.28);
+    --conflict-msg-text: #e5002d;
+    --switch-track-bg: #d6d2c8;
+    --switch-thumb-bg: #f2f2ee;
+    --switch-thumb-shadow: none;
+    --switch-checked-bg: #00995a;
+    --about-bg: #00995a;
+    --about-border: transparent;
+    --theme-card-bg: #eae7df;
+    --theme-card-border: #d6d2c8;
+    --theme-card-hover-bg: #e2dfd5;
+    --theme-card-hover-border: #bdbdb6;
+    --theme-card-active-bg: #f4f2ec;
+    --theme-card-active-border: #00995a;
+    --theme-card-active-ring: rgba(0, 153, 90, 0.16);
+}
+
+/* --- 主界面的机身顶盖（哑光黑 + 顶部滚花纹 + 快门同心圆按钮） --- */
+:root[data-theme="silver-film"] .sticky-header {
+    padding: 8px 10px 6px;
+    box-shadow: none;
+}
+
+:root[data-theme="silver-film"] .header-row {
+    height: auto;
+    min-height: 36px;
+    padding: 9px 7px 6px;
+    background-color: #161616;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(189, 189, 182, 0.32) 0 1px,
+        transparent 1px 4px
+    );
+    background-size: calc(100% - 16px) 4px;
+    background-position: center 3px;
+    background-repeat: no-repeat;
+    border: 1px solid #232323;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(242, 242, 238, 0.08);
+}
+
+:root[data-theme="silver-film"] .search-input {
+    height: 26px;
+    border-radius: 4px;
+}
+
+:root[data-theme="silver-film"] .icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #bdbdb6;
+    background: #161616;
+    color: #f2f2ee;
+    box-shadow: inset 0 0 0 1.5px #161616;
+}
+
+:root[data-theme="silver-film"] .icon-btn:hover {
+    background: #232323;
+    border-color: #f2f2ee;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1.5px #232323;
+}
+
+:root[data-theme="silver-film"] .paste-toggle {
+    height: 26px;
+    border-radius: 999px;
+}
+
+/* --- 常用槽位：胶片盒绿块 + 四角绿色对焦框 + 等宽帧号徽标 --- */
+:root[data-theme="silver-film"] .suggestion-bar-vertical {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #d6d2c8;
+}
+
+:root[data-theme="silver-film"] .suggestion-tag {
+    border-radius: 3px;
+    border: none;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+:root[data-theme="silver-film"] .slot-item {
+    border-radius: 3px;
+}
+
+:root[data-theme="silver-film"] .slot-item.pinned {
+    background-color: #f4f2ec;
+    background-image:
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a),
+        linear-gradient(#00995a, #00995a);
+    background-size:
+        6px 1.5px, 1.5px 6px,
+        6px 1.5px, 1.5px 6px,
+        6px 1.5px, 1.5px 6px,
+        6px 1.5px, 1.5px 6px;
+    background-position:
+        0 0, 0 0,
+        100% 0, 100% 0,
+        0 100%, 0 100%,
+        100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+:root[data-theme="silver-film"] .slot-item.pinned:hover {
+    background-color: #eae7df;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+:root[data-theme="silver-film"] .slot-badge {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+    font-size: 10.5px;
+    border-radius: 2px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: none;
+    border-bottom-width: 1px;
+}
+
+/* --- 列表与树节点：纸面细线分隔、纸板圆角目录、等宽行数标 --- */
+:root[data-theme="silver-film"] .content-scrollable {
+    padding: 4px 10px 10px;
+}
+
+:root[data-theme="silver-film"] .folder-btn {
+    border-radius: 4px;
+    border: 1px solid #d6d2c8;
+    padding: 4px 8px;
+    margin: 3px 0;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+:root[data-theme="silver-film"] .item-line {
+    border-radius: 2px;
+    padding: 4px 8px;
+    margin: 0;
+}
+
+:root[data-theme="silver-film"] .item-line:hover {
+    box-shadow: inset 2px 0 0 #00995a, inset 0 -1px 0 #d6d2c8;
+}
+
+:root[data-theme="silver-film"] .multiline-indicator {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+    border-radius: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="silver-film"] .copied-indicator {
+    background: #00995a;
+    color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+/* --- 菜单与弹窗：硬朗平直纸板圆角 --- */
+:root[data-theme="silver-film"] .dropdown-menu,
+:root[data-theme="silver-film"] .context-menu,
+:root[data-theme="silver-film"] .submenu {
+    border-radius: 4px;
+    border: 1px solid #d6d2c8;
+}
+
+:root[data-theme="silver-film"] .dropdown-menu button,
+:root[data-theme="silver-film"] .menu-item {
+    border-radius: 2px;
+}
+
+:root[data-theme="silver-film"] .modal-box {
+    border-radius: 6px;
+    border: 1px solid #d6d2c8;
+}
+
+:root[data-theme="silver-film"] .modal-box.compact input {
+    border-radius: 4px;
+}
+
+:root[data-theme="silver-film"] .btn {
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+:root[data-theme="silver-film"] .btn-primary {
+    background: #00995a;
+    color: #ffffff;
+    border-color: #00995a;
+}
+
+:root[data-theme="silver-film"] .btn-primary:hover {
+    background: #007f4a;
+    border-color: #007f4a;
+}
+
+/* --- 设置页：连续转盘刻尺（含红 ▲ 指示标）、规格表卡片与胶片盒绿关于卡 --- */
+:root[data-theme="silver-film"] .settings-header {
+    height: 44px;
+    padding: 0 14px;
+    border-bottom: 1px solid #d6d2c8;
+}
+
+:root[data-theme="silver-film"] .back-btn {
+    border-radius: 4px;
+    font-weight: 550;
+}
+
+:root[data-theme="silver-film"] .header-title {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+:root[data-theme="silver-film"] .tabs-nav-wrap {
+    padding: 10px 14px 4px;
+}
+
+:root[data-theme="silver-film"] .segmented-tabs {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #d6d2c8 0 1px,
+        transparent 1px 6px
+    );
+    background-size: 100% 6px;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    border-bottom: 1px solid #d6d2c8;
+    padding: 0 0 11px 0;
+    gap: 0;
+    overflow: visible;
+}
+
+:root[data-theme="silver-film"] .tab-btn {
+    position: relative;
+    border-radius: 0;
+    padding: 4px 0 6px;
+    font-size: 12.5px;
+    overflow: visible;
+}
+
+:root[data-theme="silver-film"] .tab-btn.active {
+    background: transparent;
+    color: #121212;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+:root[data-theme="silver-film"] .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 5px solid #e5002d;
+}
+
+:root[data-theme="silver-film"] .setting-card {
+    border-radius: 4px;
+    box-shadow: none;
+    border: 1px solid #d6d2c8;
+}
+
+:root[data-theme="silver-film"] .setting-tag,
+:root[data-theme="silver-film"] .sample-badge,
+:root[data-theme="silver-film"] .styled-select,
+:root[data-theme="silver-film"] .sample-preview,
+:root[data-theme="silver-film"] .conflict-alert-banner {
+    border-radius: 3px;
+}
+
+:root[data-theme="silver-film"] .range-val,
+:root[data-theme="silver-film"] .hotkey-plus {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="silver-film"] .theme-card {
+    border-radius: 4px;
+}
+
+:root[data-theme="silver-film"] .theme-preview {
+    border-radius: 2px;
+}
+
+:root[data-theme="silver-film"] .theme-card.active {
+    box-shadow: none;
+    border-width: 1.5px;
+}
+
+:root[data-theme="silver-film"] .about-card {
+    background: #00995a;
+    border: none;
+    border-radius: 4px;
+    padding: 16px 16px 20px;
+    box-shadow:
+        inset 0 -4px 0 #00995a,
+        inset 0 -5px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -8px 0 #00995a,
+        inset 0 -9px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme="silver-film"] .about-name {
+    color: #ffffff;
+}
+
+:root[data-theme="silver-film"] .about-meta {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+:root[data-theme="silver-film"] .about-desc {
+    color: rgba(255, 255, 255, 0.78);
+}
