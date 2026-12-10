@@ -1,4 +1,5 @@
 :root {
+    color-scheme: var(--theme-color-scheme, light);
     --app-font-size: 13px;
     --app-chip-height: 24px;
     --app-item-line-height: 28px;
@@ -10,7 +11,7 @@ body {
     width: 100%;
     height: 100%;
     background: transparent;
-    color: #27313c;
+    color: var(--text-primary, #27313c);
 }
 
 html {
@@ -19,8 +20,8 @@ html {
 
 body {
     margin: 0;
-    font-family: 'HarmonyOS Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    font-family: var(--app-font-family, 'HarmonyOS Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-overflow-scrolling: touch;

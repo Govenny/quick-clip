@@ -1,0 +1,287 @@
+/* 暗夜磨砂主题 */
+:root[data-theme="dark"] {
+    /* 基础与排版 */
+    --theme-color-scheme: dark;
+    --text-primary: #e2e8f0;
+    --text-strong: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-color: #60a5fa;
+    --accent-contrast: #0f172a;
+    --accent-hover-border: #93c5fd;
+    --success-color: #34d399;
+    --danger-solid-bg: #ef4444;
+    --danger-solid-text: #ffffff;
+    --danger-solid-border: #f87171;
+
+    /* 应用外壳与顶栏 */
+    --app-bg: rgba(18, 24, 34, 0.86);
+    --app-backdrop: blur(28px) saturate(1.2);
+    --app-border: rgba(148, 163, 184, 0.2);
+    --app-radius: 8px;
+    --app-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(15, 23, 42, 0.45),
+        0 12px 30px rgba(0, 0, 0, 0.48);
+    --header-bg: rgba(24, 32, 46, 0.72);
+    --header-backdrop: blur(24px) saturate(1.2);
+    --header-border: rgba(148, 163, 184, 0.14);
+    --header-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --divider-subtle: rgba(148, 163, 184, 0.14);
+
+    /* 常用槽位 / 胶囊 */
+    --tag-text: #cbd5e1;
+    --tag-bg: rgba(148, 163, 184, 0.12);
+    --tag-border: rgba(148, 163, 184, 0.2);
+    --tag-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --slot-radius: 6px;
+    --slot-pinned-bg: rgba(36, 48, 68, 0.92);
+    --slot-pinned-border: rgba(96, 165, 250, 0.42);
+    --slot-pinned-text: #f8fafc;
+    --slot-pinned-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 2px 6px rgba(0, 0, 0, 0.28);
+    --slot-pinned-hover-bg: rgba(44, 59, 84, 0.98);
+    --slot-pinned-hover-border: rgba(96, 165, 250, 0.68);
+    --slot-pinned-hover-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 3px 10px rgba(0, 0, 0, 0.36);
+    --slot-auto-bg: rgba(30, 41, 59, 0.72);
+    --slot-auto-border: rgba(148, 163, 184, 0.22);
+    --slot-auto-text: #e2e8f0;
+    --slot-auto-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 1px 3px rgba(0, 0, 0, 0.22);
+    --slot-auto-hover-bg: rgba(41, 55, 78, 0.9);
+    --slot-auto-hover-border: rgba(148, 163, 184, 0.36);
+    --slot-auto-hover-text: #f8fafc;
+    --slot-auto-hover-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+    --slot-empty-bg: rgba(30, 41, 59, 0.32);
+    --slot-empty-border: rgba(148, 163, 184, 0.26);
+    --slot-empty-badge-border: rgba(148, 163, 184, 0.26);
+
+    /* 快捷键徽标 */
+    --kbd-border: rgba(148, 163, 184, 0.32);
+    --kbd-border-bottom: rgba(100, 116, 139, 0.55);
+    --kbd-bg: rgba(15, 23, 42, 0.85);
+    --kbd-text: #cbd5e1;
+    --kbd-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --kbd-pinned-border: rgba(96, 165, 250, 0.45);
+    --kbd-pinned-border-bottom: rgba(59, 130, 246, 0.7);
+    --kbd-pinned-text: #93c5fd;
+
+    /* 搜索框、图标按钮、粘贴切换开关、滚动条、搜索结果 */
+    --input-border: rgba(148, 163, 184, 0.24);
+    --input-bg: rgba(15, 23, 42, 0.56);
+    --input-text: #f1f5f9;
+    --input-placeholder: rgba(148, 163, 184, 0.65);
+    --input-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+        0 1px 3px rgba(0, 0, 0, 0.22);
+    --input-focus-bg: rgba(15, 23, 42, 0.82);
+    --input-focus-border: rgba(96, 165, 250, 0.62);
+    --input-focus-shadow:
+        inset 0 0 0 1px rgba(96, 165, 250, 0.16),
+        0 0 0 2px rgba(96, 165, 250, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.3);
+    --icon-btn-bg: rgba(30, 41, 59, 0.52);
+    --icon-btn-border: rgba(148, 163, 184, 0.24);
+    --icon-btn-color: #cbd5e1;
+    --icon-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --icon-btn-hover-bg: rgba(51, 65, 85, 0.8);
+    --icon-btn-hover-border: rgba(148, 163, 184, 0.42);
+    --icon-btn-hover-color: #93c5fd;
+    --icon-btn-hover-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.28);
+    --paste-toggle-bg: rgba(30, 41, 59, 0.55);
+    --paste-toggle-border: rgba(148, 163, 184, 0.24);
+    --paste-toggle-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --paste-toggle-hover-bg: rgba(51, 65, 85, 0.82);
+    --paste-toggle-hover-border: rgba(148, 163, 184, 0.42);
+    --paste-toggle-hover-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.25);
+    --paste-toggle-focus-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+    --paste-toggle-label: #94a3b8;
+    --paste-toggle-active-label: #93c5fd;
+    --paste-toggle-track: #475569;
+    --paste-toggle-active-track: rgba(59, 130, 246, 0.45);
+    --paste-toggle-dot: #cbd5e1;
+    --paste-toggle-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --paste-toggle-active-dot: #60a5fa;
+    --paste-toggle-active-dot-shadow: 0 1px 4px rgba(96, 165, 250, 0.45);
+    --scrollbar-thumb: rgba(148, 163, 184, 0.16);
+    --scrollbar-thumb-hover-container: rgba(148, 163, 184, 0.28);
+    --scrollbar-thumb-hover: rgba(148, 163, 184, 0.42);
+    --empty-state-text: #64748b;
+    --search-overlay-bg: rgba(15, 23, 42, 0.24);
+    --search-item-border: rgba(148, 163, 184, 0.08);
+    --search-item-hover-bg: rgba(51, 65, 85, 0.55);
+    --search-item-hover-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+    --search-path-text: #64748b;
+    --search-name-text: #e2e8f0;
+
+    /* 菜单与右键菜单 */
+    --menu-bg: rgba(24, 32, 46, 0.92);
+    --submenu-bg: rgba(28, 37, 53, 0.96);
+    --menu-backdrop: blur(22px) saturate(1.25);
+    --menu-border: rgba(148, 163, 184, 0.24);
+    --menu-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 30px rgba(0, 0, 0, 0.48);
+    --menu-item-text: #e2e8f0;
+    --menu-item-hover-bg: rgba(59, 130, 246, 0.22);
+    --menu-item-hover-text: #93c5fd;
+    --menu-item-hover-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.24);
+    --menu-divider: rgba(148, 163, 184, 0.16);
+    --submenu-badge-text: #93c5fd;
+    --submenu-badge-bg: rgba(59, 130, 246, 0.16);
+    --submenu-badge-border: rgba(96, 165, 250, 0.32);
+    --submenu-status-text: #94a3b8;
+
+    /* 树形节点 */
+    --tree-item-radius: 4px;
+    --tree-item-text: #e2e8f0;
+    --tree-item-divider: rgba(148, 163, 184, 0.08);
+    --tree-dragging-bg: rgba(51, 65, 85, 0.7);
+    --tree-drop-inside-bg: rgba(96, 165, 250, 0.22);
+    --tree-drop-inside-text: #f8fafc;
+    --tree-drop-line: #60a5fa;
+    --tree-item-hover-bg: rgba(51, 65, 85, 0.62);
+    --tree-item-hover-shadow:
+        inset 0 0 0 1px rgba(148, 163, 184, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+        0 2px 8px rgba(0, 0, 0, 0.24);
+    --tree-item-hover-text: #f8fafc;
+    --tree-folder-text: #e2e8f0;
+    --tree-folder-bg: rgba(30, 41, 59, 0.56);
+    --tree-folder-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+    --tree-folder-hover-bg: rgba(51, 65, 85, 0.76);
+    --tree-folder-hover-shadow:
+        inset 0 0 0 1px rgba(148, 163, 184, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+        0 2px 8px rgba(0, 0, 0, 0.26);
+    --tree-chevron-color: #64748b;
+    --tree-chevron-expanded: #93c5fd;
+    --tree-chevron-hover: #cbd5e1;
+    --tree-folder-icon: #94a3b8;
+    --tree-folder-icon-fill: rgba(148, 163, 184, 0.12);
+    --tree-folder-icon-open: #93c5fd;
+    --tree-folder-icon-open-fill: rgba(96, 165, 250, 0.18);
+    --tree-folder-icon-hover: #cbd5e1;
+    --tree-folder-icon-hover-fill: rgba(148, 163, 184, 0.22);
+    --tree-key-text: #cbd5e1;
+    --multiline-border: rgba(148, 163, 184, 0.28);
+    --multiline-bg: rgba(30, 41, 59, 0.85);
+    --multiline-text: #94a3b8;
+    --tree-guide-line: rgba(148, 163, 184, 0.14);
+    --tree-drag-handle: #64748b;
+    --tree-drag-handle-hover: #cbd5e1;
+
+    /* 弹窗 */
+    --modal-overlay-bg: rgba(8, 12, 20, 0.56);
+    --modal-overlay-backdrop: blur(8px) saturate(1.1);
+    --modal-bg: rgba(24, 32, 46, 0.94);
+    --modal-backdrop: blur(26px) saturate(1.2);
+    --modal-border: rgba(148, 163, 184, 0.24);
+    --modal-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 18px 42px rgba(0, 0, 0, 0.55);
+    --modal-title-text: #f1f5f9;
+    --modal-message-text: #94a3b8;
+    --modal-input-bg: rgba(15, 23, 42, 0.72);
+    --modal-input-border: rgba(148, 163, 184, 0.24);
+    --modal-input-text: #f1f5f9;
+    --modal-input-focus-bg: rgba(15, 23, 42, 0.92);
+    --modal-input-focus-border: #60a5fa;
+    --modal-divider: rgba(148, 163, 184, 0.16);
+    --modal-footer-bg: rgba(15, 23, 42, 0.56);
+    --modal-footer-border: rgba(148, 163, 184, 0.14);
+    --btn-cancel-bg: rgba(51, 65, 85, 0.56);
+    --btn-cancel-text: #cbd5e1;
+    --btn-cancel-border: rgba(148, 163, 184, 0.24);
+    --btn-cancel-hover-bg: rgba(71, 85, 105, 0.8);
+    --btn-cancel-hover-text: #f8fafc;
+    --btn-cancel-hover-border: rgba(148, 163, 184, 0.42);
+    --btn-danger-bg: rgba(239, 68, 68, 0.18);
+    --btn-danger-text: #fca5a5;
+    --btn-danger-border: rgba(248, 113, 113, 0.35);
+    --btn-primary-bg: rgba(59, 130, 246, 0.2);
+    --btn-primary-text: #93c5fd;
+    --btn-primary-border: rgba(96, 165, 250, 0.4);
+
+    /* 设置页与主题选择器 */
+    --settings-header-bg: rgba(24, 32, 46, 0.75);
+    --settings-header-border: rgba(148, 163, 184, 0.14);
+    --settings-btn-bg: rgba(30, 41, 59, 0.65);
+    --settings-btn-border: rgba(148, 163, 184, 0.24);
+    --settings-btn-text: #cbd5e1;
+    --settings-btn-hover-bg: rgba(51, 65, 85, 0.85);
+    --settings-btn-hover-text: #f8fafc;
+    --settings-btn-hover-border: rgba(148, 163, 184, 0.42);
+    --settings-title-text: #f1f5f9;
+    --settings-tabs-bg: rgba(15, 23, 42, 0.55);
+    --settings-tab-text: #94a3b8;
+    --settings-tab-hover-text: #e2e8f0;
+    --settings-tab-active-bg: rgba(51, 65, 85, 0.9);
+    --settings-tab-active-text: #f8fafc;
+    --settings-tab-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    --settings-scrollbar-thumb: rgba(148, 163, 184, 0.2);
+    --settings-card-bg: rgba(30, 41, 59, 0.62);
+    --settings-card-border: rgba(148, 163, 184, 0.16);
+    --settings-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    --settings-tag-bg: rgba(148, 163, 184, 0.16);
+    --settings-tag-text: #cbd5e1;
+    --settings-divider: rgba(148, 163, 184, 0.12);
+    --slider-track-bg: rgba(148, 163, 184, 0.28);
+    --slider-dot-bg: #64748b;
+    --slider-dot-hover: #94a3b8;
+    --slider-dot-active: #e2e8f0;
+    --slider-thumb-bg: #f1f5f9;
+    --slider-thumb-shadow: 0 1px 5px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18);
+    --slider-thumb-core: #3b82f6;
+    --slider-label-text: #94a3b8;
+    --slider-label-active: #f1f5f9;
+    --preview-bg: rgba(15, 23, 42, 0.55);
+    --preview-border: rgba(148, 163, 184, 0.2);
+    --preview-text: #e2e8f0;
+    --preview-badge-bg: rgba(96, 165, 250, 0.18);
+    --preview-badge-text: #93c5fd;
+    --range-accent: #60a5fa;
+    --range-val-text: #cbd5e1;
+    --select-bg: rgba(15, 23, 42, 0.68);
+    --select-border: rgba(148, 163, 184, 0.28);
+    --select-text: #f1f5f9;
+    --select-hover-bg: rgba(30, 41, 59, 0.9);
+    --select-hover-border: rgba(148, 163, 184, 0.48);
+    --select-focus-border: #60a5fa;
+    --select-option-bg: #1e293b;
+    --select-option-text: #e2e8f0;
+    --conflict-border: rgba(248, 113, 113, 0.72);
+    --conflict-bg: rgba(127, 29, 29, 0.48);
+    --conflict-text: #fca5a5;
+    --conflict-shadow: 0 0 0 1px rgba(248, 113, 113, 0.3);
+    --conflict-banner-bg: rgba(127, 29, 29, 0.42);
+    --conflict-banner-border: rgba(248, 113, 113, 0.38);
+    --conflict-msg-text: #fca5a5;
+    --switch-track-bg: rgba(100, 116, 139, 0.45);
+    --switch-thumb-bg: #f1f5f9;
+    --switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --switch-checked-bg: #3b82f6;
+    --about-bg: rgba(30, 41, 59, 0.48);
+    --about-border: rgba(148, 163, 184, 0.16);
+    --theme-card-bg: rgba(15, 23, 42, 0.48);
+    --theme-card-border: rgba(148, 163, 184, 0.2);
+    --theme-card-hover-bg: rgba(30, 41, 59, 0.85);
+    --theme-card-hover-border: rgba(148, 163, 184, 0.42);
+    --theme-card-active-bg: rgba(30, 41, 59, 0.95);
+    --theme-card-active-border: #60a5fa;
+    --theme-card-active-ring: rgba(96, 165, 250, 0.24);
+}

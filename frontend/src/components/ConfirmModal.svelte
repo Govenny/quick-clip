@@ -64,9 +64,9 @@
     .modal-overlay {
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(215, 225, 233, 0.28);
-        -webkit-backdrop-filter: blur(8px) saturate(1.12);
-        backdrop-filter: blur(8px) saturate(1.12);
+        background: var(--modal-overlay-bg, rgba(215, 225, 233, 0.28));
+        -webkit-backdrop-filter: var(--modal-overlay-backdrop, blur(8px) saturate(1.12));
+        backdrop-filter: var(--modal-overlay-backdrop, blur(8px) saturate(1.12));
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -75,14 +75,14 @@
     }
 
     .modal-box {
-        background: rgba(249, 251, 252, 0.86);
-        -webkit-backdrop-filter: blur(26px) saturate(1.25);
-        backdrop-filter: blur(26px) saturate(1.25);
+        background: var(--modal-bg, rgba(249, 251, 252, 0.86));
+        -webkit-backdrop-filter: var(--modal-backdrop, blur(26px) saturate(1.25));
+        backdrop-filter: var(--modal-backdrop, blur(26px) saturate(1.25));
         border-radius: 8px;
-        box-shadow:
+        box-shadow: var(--modal-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.72),
-            0 14px 38px rgba(24, 39, 52, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.72);
+            0 14px 38px rgba(24, 39, 52, 0.2));
+        border: 1px solid var(--modal-border, rgba(255, 255, 255, 0.72));
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -107,13 +107,13 @@
     .confirm-title {
         font-size: 15px;
         font-weight: 600;
-        color: #293b4a;
+        color: var(--modal-title-text, #293b4a);
         margin-bottom: 8px;
     }
 
     .confirm-message {
         font-size: 13px;
-        color: #5c7080;
+        color: var(--modal-message-text, #5c7080);
         line-height: 1.5;
         word-break: break-all;
     }
@@ -138,39 +138,39 @@
     }
 
     .btn-cancel {
-        background: rgba(255, 255, 255, 0.6);
-        color: #55697a;
-        border-color: rgba(75, 99, 119, 0.2);
+        background: var(--btn-cancel-bg, rgba(255, 255, 255, 0.6));
+        color: var(--btn-cancel-text, #55697a);
+        border-color: var(--btn-cancel-border, rgba(75, 99, 119, 0.2));
     }
 
     .btn-cancel:hover {
-        background: rgba(255, 255, 255, 0.9);
-        color: #223240;
-        border-color: rgba(75, 99, 119, 0.35);
+        background: var(--btn-cancel-hover-bg, rgba(255, 255, 255, 0.9));
+        color: var(--btn-cancel-hover-text, #223240);
+        border-color: var(--btn-cancel-hover-border, rgba(75, 99, 119, 0.35));
     }
 
     .btn-delete {
-        background: rgba(239, 68, 68, 0.12);
-        color: #dc2626;
-        border-color: rgba(239, 68, 68, 0.3);
+        background: var(--btn-danger-bg, rgba(239, 68, 68, 0.12));
+        color: var(--btn-danger-text, #dc2626);
+        border-color: var(--btn-danger-border, rgba(239, 68, 68, 0.3));
     }
 
     .btn-delete:hover {
-        background: #ef4444;
-        color: #fff;
-        border-color: #dc2626;
+        background: var(--danger-solid-bg, #ef4444);
+        color: var(--danger-solid-text, #fff);
+        border-color: var(--danger-solid-border, #dc2626);
     }
 
     .btn-primary {
-        background: rgba(37, 99, 235, 0.12);
-        color: #2563eb;
-        border-color: rgba(37, 99, 235, 0.3);
+        background: var(--btn-primary-bg, rgba(37, 99, 235, 0.12));
+        color: var(--btn-primary-text, #2563eb);
+        border-color: var(--btn-primary-border, rgba(37, 99, 235, 0.3));
     }
 
     .btn-primary:hover {
-        background: #2563eb;
-        color: #fff;
-        border-color: #1d4ed8;
+        background: var(--accent-color, #2563eb);
+        color: var(--accent-contrast, #fff);
+        border-color: var(--accent-hover-border, #1d4ed8);
     }
 </style>
 

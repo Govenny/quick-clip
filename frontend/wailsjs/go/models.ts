@@ -3,6 +3,7 @@ export namespace internal {
 	export class AppearanceConfig {
 	    opacity: number;
 	    fontSizeLevel: number;
+	    theme: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new AppearanceConfig(source);
@@ -12,6 +13,7 @@ export namespace internal {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.opacity = source["opacity"];
 	        this.fontSizeLevel = source["fontSizeLevel"];
+	        this.theme = source["theme"];
 	    }
 	}
 	export class CapsuleSlot {

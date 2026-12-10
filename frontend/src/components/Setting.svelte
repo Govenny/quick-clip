@@ -1,11 +1,12 @@
 <script>
     import { createEventDispatcher, onMount, tick } from 'svelte';
     import { fade, fly } from 'svelte/transition';
-    import { GetConfig, UpdateConfig, RegisterGlobalHotkey, SetOpacity, SetFontSizeLevel } from "../../wailsjs/go/main/App";
+    import { GetConfig, UpdateConfig, RegisterGlobalHotkey, SetOpacity, SetFontSizeLevel, SetTheme } from "../../wailsjs/go/main/App";
     import { ToggleAutoStart, IsAutoStartCheck } from "../../wailsjs/go/internal/AppService";
     import { LogInfo } from '../../wailsjs/runtime/runtime';
     import { internal } from "../../wailsjs/go/models";
     import { applyFontSizeLevel, FONT_SIZE_LEVELS } from "../fontSize";
+    import { THEMES, DEFAULT_THEME_ID, applyTheme, resolveTheme } from "../themes";
 
     const dispatch = createEventDispatcher();
 
@@ -23,6 +24,7 @@
     let cap3Mod = "Alt";
     let cap3Key = "3";
     let currentFontLevel = 2;
+    let currentThemeId = DEFAULT_THEME_ID;
 
     // --- 快捷键冲突检测 ---
     function normalizeShortcut(mod, key) {
@@ -80,6 +82,22 @@
     }
 
     $: currentLevelData = FONT_SIZE_LEVELS[Number(currentFontLevel)] || FONT_SIZE_LEVELS[2];
+
+    $: if (config && config.appearance && config.appearance.theme) {
+        currentThemeId = resolveTheme(config.appearance.theme).id;
+    }
+
+    $: currentThemeData = resolveTheme(currentThemeId);
+
+    function selectTheme(themeId) {
+        const resolved = applyTheme(themeId);
+        currentThemeId = resolved.id;
+        if (config && config.appearance) {
+            config.appearance.theme = resolved.id;
+        }
+        LogInfo("切换主题:" + resolved.id);
+        SetTheme(resolved.id);
+    }
 
     function selectFontLevel(level) {
         const lvl = Math.max(1, Math.min(5, Number(level) || 2));
@@ -172,8 +190,15 @@
                     cap3Key = sanitizeKey(config.shortcuts.capsule3[1]) || "3";
                 }
             }
-            if (config && config.appearance && config.appearance.fontSizeLevel) {
-                currentFontLevel = Number(config.appearance.fontSizeLevel);
+            if (config && config.appearance) {
+                if (config.appearance.fontSizeLevel) {
+                    currentFontLevel = Number(config.appearance.fontSizeLevel);
+                }
+                currentThemeId = resolveTheme(config.appearance.theme || DEFAULT_THEME_ID).id;
+                if (!config.appearance.theme) {
+                    config.appearance.theme = currentThemeId;
+                }
+                applyTheme(currentThemeId);
             }
         } catch (error) {
             console.error('Failed to load config:', error);
@@ -240,6 +265,70 @@
         {#if config}
             {#if activeTab === 'appearance'}
                 <div class="setting-card" in:fade={{ duration: 140 }}>
+                    <!-- 界面主题 -->
+                    <div class="setting-col">
+                        <div class="setting-header-row">
+                            <span class="setting-label">界面主题</span>
+                            <span class="setting-tag">{currentThemeData.name}</span>
+                        </div>
+                        <div class="setting-desc">选择外观风格，后续自定义样式可扩展为独立主题</div>
+                        <div class="theme-grid">
+                            {#each THEMES as theme (theme.id)}
+                                <button
+                                    type="button"
+                                    class="theme-card"
+                                    class:active={currentThemeId === theme.id}
+                                    title={theme.description}
+                                    on:click={() => selectTheme(theme.id)}
+                                >
+                                    <div
+                                        class="theme-preview"
+                                        style="background: {theme.preview.bg}; border-color: {theme.preview.border};"
+                                    >
+                                        <div
+                                            class="theme-preview-bar"
+                                            style="background: {theme.preview.header}; border-bottom-color: {theme.preview.border};"
+                                        >
+                                            <span
+                                                class="theme-preview-dot"
+                                                style="background: {theme.preview.accent};"
+                                            ></span>
+                                            <span
+                                                class="theme-preview-search"
+                                                style="background: {theme.preview.surface}; border-color: {theme.preview.border};"
+                                            ></span>
+                                        </div>
+                                        <div class="theme-preview-lines">
+                                            <span
+                                                class="theme-preview-line"
+                                                style="background: {theme.preview.surface}; border-color: {theme.preview.border};"
+                                            >
+                                                <span
+                                                    class="theme-preview-pill"
+                                                    style="background: {theme.preview.accent};"
+                                                ></span>
+                                            </span>
+                                            <span
+                                                class="theme-preview-line short"
+                                                style="background: {theme.preview.surface}; border-color: {theme.preview.border};"
+                                            ></span>
+                                        </div>
+                                    </div>
+                                    <div class="theme-card-footer">
+                                        <span class="theme-card-name">{theme.name}</span>
+                                        {#if currentThemeId === theme.id}
+                                            <svg class="theme-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        {/if}
+                                    </div>
+                                </button>
+                            {/each}
+                        </div>
+                    </div>
+
+                    <div class="setting-divider"></div>
+
                     <!-- 字体大小与缩放 -->
                     <div class="setting-col">
                         <div class="setting-header-row">
@@ -567,8 +656,8 @@
     /* --- 顶栏：克制无反光 --- */
     .settings-header {
         flex-shrink: 0;
-        background: rgba(244, 248, 251, 0.45);
-        border-bottom: 1px solid rgba(74, 96, 116, 0.08);
+        background: var(--settings-header-bg, rgba(244, 248, 251, 0.45));
+        border-bottom: 1px solid var(--settings-header-border, rgba(74, 96, 116, 0.08));
         padding: 0 12px;
         display: flex;
         align-items: center;
@@ -579,11 +668,11 @@
     .back-btn {
         display: inline-flex;
         align-items: center;
-        background: rgba(255, 255, 255, 0.45);
-        border: 1px solid rgba(148, 163, 184, 0.26);
+        background: var(--settings-btn-bg, rgba(255, 255, 255, 0.45));
+        border: 1px solid var(--settings-btn-border, rgba(148, 163, 184, 0.26));
         border-radius: 5px;
         padding: 3px 9px;
-        color: #475569;
+        color: var(--settings-btn-text, #475569);
         font-size: 12px;
         font-weight: 500;
         cursor: pointer;
@@ -592,15 +681,15 @@
     }
 
     .back-btn:hover {
-        background: rgba(255, 255, 255, 0.8);
-        color: #1e293b;
-        border-color: rgba(100, 116, 139, 0.38);
+        background: var(--settings-btn-hover-bg, rgba(255, 255, 255, 0.8));
+        color: var(--settings-btn-hover-text, #1e293b);
+        border-color: var(--settings-btn-hover-border, rgba(100, 116, 139, 0.38));
     }
 
     .header-title {
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: var(--settings-title-text, #334155);
         letter-spacing: 0.2px;
     }
 
@@ -616,7 +705,7 @@
 
     .segmented-tabs {
         display: flex;
-        background: rgba(148, 163, 184, 0.15);
+        background: var(--settings-tabs-bg, rgba(148, 163, 184, 0.15));
         border-radius: 7px;
         padding: 2px;
         gap: 2px;
@@ -628,7 +717,7 @@
         padding: 5px 0;
         font-size: 12px;
         font-weight: 500;
-        color: #64748b;
+        color: var(--settings-tab-text, #64748b);
         border: none;
         background: transparent;
         border-radius: 5px;
@@ -638,14 +727,14 @@
     }
 
     .tab-btn:hover {
-        color: #334155;
+        color: var(--settings-tab-hover-text, #334155);
     }
 
     .tab-btn.active {
-        background: rgba(255, 255, 255, 0.82);
-        color: #1e293b;
+        background: var(--settings-tab-active-bg, rgba(255, 255, 255, 0.82));
+        color: var(--settings-tab-active-text, #1e293b);
         font-weight: 600;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+        box-shadow: var(--settings-tab-active-shadow, 0 1px 3px rgba(15, 23, 42, 0.07));
     }
 
     /* --- 内容区 --- */
@@ -663,17 +752,17 @@
         width: 4px;
     }
     .tab-body::-webkit-scrollbar-thumb {
-        background: rgba(100, 116, 139, 0.15);
+        background: var(--settings-scrollbar-thumb, rgba(100, 116, 139, 0.15));
         border-radius: 4px;
     }
 
     /* --- 柔和卡片：无刺眼强白反光 --- */
     .setting-card {
-        background: rgba(255, 255, 255, 0.46);
-        border: 1px solid rgba(255, 255, 255, 0.65);
+        background: var(--settings-card-bg, rgba(255, 255, 255, 0.46));
+        border: 1px solid var(--settings-card-border, rgba(255, 255, 255, 0.65));
         border-radius: 8px;
         padding: 14px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        box-shadow: var(--settings-card-shadow, 0 1px 2px rgba(15, 23, 42, 0.03));
     }
 
     .setting-row {
@@ -709,13 +798,13 @@
     .setting-label {
         font-size: 13px;
         font-weight: 550;
-        color: #1e293b;
+        color: var(--text-strong, #1e293b);
         text-align: left;
     }
 
     .setting-desc {
         font-size: 11px;
-        color: #64748b;
+        color: var(--text-secondary, #64748b);
         margin-top: 2px;
         text-align: left;
         line-height: 1.4;
@@ -725,15 +814,132 @@
         font-size: 11px;
         font-weight: 550;
         padding: 1px 6px;
-        background: rgba(71, 85, 105, 0.08);
-        color: #475569;
+        background: var(--settings-tag-bg, rgba(71, 85, 105, 0.08));
+        color: var(--settings-tag-text, #475569);
         border-radius: 4px;
     }
 
     .setting-divider {
         height: 1px;
-        background: rgba(71, 85, 105, 0.07);
+        background: var(--settings-divider, rgba(71, 85, 105, 0.07));
         margin: 14px 0;
+    }
+
+    /* --- 主题选择器 --- */
+    .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 2px;
+    }
+
+    .theme-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 7px;
+        background: var(--theme-card-bg, rgba(255, 255, 255, 0.52));
+        border: 1px solid var(--theme-card-border, rgba(148, 163, 184, 0.25));
+        cursor: pointer;
+        outline: none;
+        text-align: left;
+        transition: all 0.18s ease;
+    }
+
+    .theme-card:hover {
+        background: var(--theme-card-hover-bg, rgba(255, 255, 255, 0.82));
+        border-color: var(--theme-card-hover-border, rgba(100, 116, 139, 0.42));
+    }
+
+    .theme-card.active {
+        background: var(--theme-card-active-bg, rgba(255, 255, 255, 0.92));
+        border-color: var(--theme-card-active-border, #2563eb);
+        box-shadow: 0 0 0 2px var(--theme-card-active-ring, rgba(37, 99, 235, 0.16));
+    }
+
+    .theme-preview {
+        width: 100%;
+        height: 44px;
+        border-radius: 5px;
+        border: 1px solid transparent;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .theme-preview-bar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 5px;
+        border-bottom: 1px solid transparent;
+    }
+
+    .theme-preview-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .theme-preview-search {
+        flex: 1;
+        height: 5px;
+        border-radius: 2px;
+        border: 1px solid transparent;
+    }
+
+    .theme-preview-lines {
+        flex: 1;
+        padding: 4px 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .theme-preview-line {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 7px;
+        padding: 0 3px;
+        border-radius: 2.5px;
+        border: 1px solid transparent;
+    }
+
+    .theme-preview-line.short {
+        width: 72%;
+    }
+
+    .theme-preview-pill {
+        width: 10px;
+        height: 3px;
+        border-radius: 1.5px;
+        opacity: 0.85;
+    }
+
+    .theme-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 0 1px;
+    }
+
+    .theme-card-name {
+        font-size: 11.5px;
+        font-weight: 550;
+        color: var(--text-strong, #1e293b);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .theme-check {
+        color: var(--accent-color, #2563eb);
+        flex-shrink: 0;
     }
 
     /* --- 微信滑块：低饱和、柔和雅致 --- */
@@ -757,7 +963,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: rgba(148, 163, 184, 0.3);
+        background: var(--slider-track-bg, rgba(148, 163, 184, 0.3));
         border-radius: 2px;
         z-index: 1;
     }
@@ -782,17 +988,17 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #94a3b8;
+        background: var(--slider-dot-bg, #94a3b8);
         transition: transform 0.18s ease, background-color 0.18s ease;
     }
 
     .step-mark:hover .mark-dot {
-        background: #475569;
+        background: var(--slider-dot-hover, #475569);
         transform: scale(1.3);
     }
 
     .step-mark.active .mark-dot {
-        background: #334155;
+        background: var(--slider-dot-active, #334155);
         transform: scale(1.3);
     }
 
@@ -803,8 +1009,8 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: #ffffff;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+        background: var(--slider-thumb-bg, #ffffff);
+        box-shadow: var(--slider-thumb-shadow, 0 1px 4px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06));
         display: flex;
         align-items: center;
         justify-content: center;
@@ -817,7 +1023,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #475569;
+        background: var(--slider-thumb-core, #475569);
     }
 
     .step-labels {
@@ -831,7 +1037,7 @@
         border: none !important;
         background: transparent !important;
         font-size: 11px;
-        color: #64748b;
+        color: var(--slider-label-text, #64748b);
         cursor: pointer;
         padding: 2px 4px !important;
         border-radius: 4px;
@@ -839,11 +1045,11 @@
     }
 
     .step-label-btn:hover {
-        color: #1e293b;
+        color: var(--slider-label-active, #1e293b);
     }
 
     .step-label-btn.active {
-        color: #1e293b;
+        color: var(--slider-label-active, #1e293b);
         font-weight: 600;
     }
 
@@ -854,18 +1060,18 @@
         gap: 8px;
         padding: 7px 10px;
         margin-top: 4px;
-        background: rgba(241, 245, 249, 0.45);
-        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: var(--preview-bg, rgba(241, 245, 249, 0.45));
+        border: 1px solid var(--preview-border, rgba(148, 163, 184, 0.18));
         border-radius: 6px;
-        color: #334155;
+        color: var(--preview-text, #334155);
     }
 
     .sample-badge {
         font-size: 10px;
         font-weight: 550;
         padding: 1px 5px;
-        background: rgba(71, 85, 105, 0.1);
-        color: #475569;
+        background: var(--preview-badge-bg, rgba(71, 85, 105, 0.1));
+        color: var(--preview-badge-text, #475569);
         border-radius: 3px;
         flex-shrink: 0;
     }
@@ -887,14 +1093,14 @@
 
     .styled-range {
         width: 90px;
-        accent-color: #475569;
+        accent-color: var(--range-accent, #475569);
         cursor: pointer;
     }
 
     .range-val {
         font-size: 12px;
         font-weight: 500;
-        color: #475569;
+        color: var(--range-val-text, #475569);
         min-width: 42px;
         text-align: right;
     }
@@ -908,32 +1114,37 @@
 
     .styled-select {
         appearance: none;
-        background: rgba(255, 255, 255, 0.6);
-        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: var(--select-bg, rgba(255, 255, 255, 0.6));
+        border: 1px solid var(--select-border, rgba(148, 163, 184, 0.3));
         border-radius: 5px;
         padding: 4px 8px;
         font-size: 12px;
         font-weight: 500;
-        color: #1e293b;
+        color: var(--select-text, #1e293b);
         outline: none;
         cursor: pointer;
         transition: all 0.15s ease;
     }
 
     .styled-select:hover {
-        background: rgba(255, 255, 255, 0.85);
-        border-color: rgba(100, 116, 139, 0.45);
+        background: var(--select-hover-bg, rgba(255, 255, 255, 0.85));
+        border-color: var(--select-hover-border, rgba(100, 116, 139, 0.45));
     }
 
     .styled-select:focus {
-        border-color: #475569;
+        border-color: var(--select-focus-border, #475569);
+    }
+
+    .styled-select option {
+        background: var(--select-option-bg, #ffffff);
+        color: var(--select-option-text, #1e293b);
     }
 
     .styled-select.input-conflict {
-        border-color: rgba(239, 68, 68, 0.65) !important;
-        background: rgba(254, 242, 242, 0.9) !important;
-        color: #b91c1c !important;
-        box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25);
+        border-color: var(--conflict-border, rgba(239, 68, 68, 0.65)) !important;
+        background: var(--conflict-bg, rgba(254, 242, 242, 0.9)) !important;
+        color: var(--conflict-text, #b91c1c) !important;
+        box-shadow: var(--conflict-shadow, 0 0 0 1px rgba(239, 68, 68, 0.25));
     }
 
     .conflict-alert-banner {
@@ -942,12 +1153,12 @@
         gap: 6px;
         padding: 7px 10px;
         margin-bottom: 12px;
-        background: rgba(254, 242, 242, 0.85);
-        border: 1px solid rgba(239, 68, 68, 0.28);
+        background: var(--conflict-banner-bg, rgba(254, 242, 242, 0.85));
+        border: 1px solid var(--conflict-banner-border, rgba(239, 68, 68, 0.28));
         border-radius: 6px;
         font-size: 11px;
         font-weight: 500;
-        color: #b91c1c;
+        color: var(--conflict-text, #b91c1c);
     }
 
     .conflict-alert-banner svg {
@@ -956,7 +1167,7 @@
 
     .shortcut-conflict-msg {
         font-size: 11px;
-        color: #dc2626;
+        color: var(--conflict-msg-text, #dc2626);
         margin-top: 3px;
         display: flex;
         align-items: center;
@@ -967,7 +1178,7 @@
     .hotkey-plus {
         font-size: 12px;
         font-weight: 500;
-        color: #94a3b8;
+        color: var(--text-muted, #94a3b8);
     }
 
     .toggle-switch {
@@ -989,7 +1200,7 @@
     .toggle-track {
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(148, 163, 184, 0.35);
+        background: var(--switch-track-bg, rgba(148, 163, 184, 0.35));
         border-radius: 20px;
         transition: background-color 0.2s ease;
     }
@@ -1000,14 +1211,14 @@
         left: 2px;
         width: 16px;
         height: 16px;
-        background: #ffffff;
+        background: var(--switch-thumb-bg, #ffffff);
         border-radius: 50%;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        box-shadow: var(--switch-thumb-shadow, 0 1px 2px rgba(0, 0, 0, 0.2));
         transition: transform 0.2s ease;
     }
 
     .toggle-switch input:checked + .toggle-track {
-        background: #475569;
+        background: var(--switch-checked-bg, #475569);
     }
 
     .toggle-switch input:checked + .toggle-track .toggle-thumb {
@@ -1016,8 +1227,8 @@
 
     /* 关于卡片 */
     .about-card {
-        background: rgba(255, 255, 255, 0.35);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: var(--about-bg, rgba(255, 255, 255, 0.35));
+        border: 1px solid var(--about-border, rgba(255, 255, 255, 0.5));
         border-radius: 8px;
         padding: 14px;
         text-align: center;
@@ -1030,17 +1241,17 @@
     .about-name {
         font-size: 14px;
         font-weight: 650;
-        color: #1e293b;
+        color: var(--text-strong, #1e293b);
     }
 
     .about-meta {
         font-size: 11px;
-        color: #64748b;
+        color: var(--text-secondary, #64748b);
     }
 
     .about-desc {
         font-size: 11px;
-        color: #94a3b8;
+        color: var(--text-muted, #94a3b8);
         margin-top: 4px;
     }
 </style>

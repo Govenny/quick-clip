@@ -110,9 +110,9 @@
     .modal-overlay {
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(215, 225, 233, 0.28);
-        -webkit-backdrop-filter: blur(8px) saturate(1.12);
-        backdrop-filter: blur(8px) saturate(1.12);
+        background: var(--modal-overlay-bg, rgba(215, 225, 233, 0.28));
+        -webkit-backdrop-filter: var(--modal-overlay-backdrop, blur(8px) saturate(1.12));
+        backdrop-filter: var(--modal-overlay-backdrop, blur(8px) saturate(1.12));
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -121,15 +121,15 @@
     }
 
     .modal-box {
-        background: rgba(249, 251, 252, 0.86);
-        -webkit-backdrop-filter: blur(26px) saturate(1.25);
-        backdrop-filter: blur(26px) saturate(1.25);
+        background: var(--modal-bg, rgba(249, 251, 252, 0.86));
+        -webkit-backdrop-filter: var(--modal-backdrop, blur(26px) saturate(1.25));
+        backdrop-filter: var(--modal-backdrop, blur(26px) saturate(1.25));
         width: 380px;
         border-radius: 8px;
-        box-shadow:
+        box-shadow: var(--modal-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.72),
-            0 14px 38px rgba(24, 39, 52, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.72);
+            0 14px 38px rgba(24, 39, 52, 0.2));
+        border: 1px solid var(--modal-border, rgba(255, 255, 255, 0.72));
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -149,8 +149,13 @@
         outline: none;
         width: 100%;
         background: transparent;
-        color: #293b4a;
+        color: var(--modal-input-text, #293b4a);
         transition: background-color 0.18s ease;
+    }
+
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+        color: var(--input-placeholder, rgba(62, 78, 94, 0.55));
     }
 
     .input-group textarea {
@@ -164,19 +169,19 @@
     }
 
     .title-input {
-        border-bottom: 1px solid #eee !important;
+        border-bottom: 1px solid var(--modal-divider, #eee) !important;
         font-weight: 500;
     }
 
     .modal-footer {
-        background: #f9fafb;
+        background: var(--modal-footer-bg, #f9fafb);
         padding: 6px 10px;
         text-align: right;
-        border-top: 1px solid #f0f0f0;
+        border-top: 1px solid var(--modal-footer-border, #f0f0f0);
     }
 
     .hint {
         font-size: 11px;
-        color: #999;
+        color: var(--text-muted, #999);
     }
 </style>

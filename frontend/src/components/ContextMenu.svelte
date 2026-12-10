@@ -128,13 +128,13 @@
 
 <style>
     .context-menu {
-        background: rgba(248, 250, 252, 0.84);
-        -webkit-backdrop-filter: blur(22px) saturate(1.3);
-        backdrop-filter: blur(22px) saturate(1.3);
-        border: 1px solid rgba(255, 255, 255, 0.74);
-        box-shadow:
+        background: var(--menu-bg, rgba(248, 250, 252, 0.84));
+        -webkit-backdrop-filter: var(--menu-backdrop, blur(22px) saturate(1.3));
+        backdrop-filter: var(--menu-backdrop, blur(22px) saturate(1.3));
+        border: 1px solid var(--menu-border, rgba(255, 255, 255, 0.74));
+        box-shadow: var(--menu-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.68),
-            0 10px 26px rgba(25, 41, 55, 0.18);
+            0 10px 26px rgba(25, 41, 55, 0.18));
         border-radius: 7px;
         padding: 4px;
         min-width: 136px;
@@ -146,7 +146,7 @@
         font-size: var(--app-font-size, 13px);
         border-radius: 4px;
         cursor: pointer;
-        color: #333;
+        color: var(--menu-item-text, #333);
         text-align: left;
         display: flex;
         align-items: center;
@@ -156,14 +156,14 @@
     }
 
     .menu-item:hover {
-        background: rgba(213, 235, 247, 0.78);
-        color: #215f82;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.56);
+        background: var(--menu-item-hover-bg, rgba(213, 235, 247, 0.78));
+        color: var(--menu-item-hover-text, #215f82);
+        box-shadow: var(--menu-item-hover-shadow, inset 0 0 0 1px rgba(255, 255, 255, 0.56));
     }
 
     .menu-item.delete:hover {
-        background: #ef4444;
-        color: #fff;
+        background: var(--danger-solid-bg, #ef4444);
+        color: var(--danger-solid-text, #fff);
     }
 
     .item-icon-svg {
@@ -193,13 +193,13 @@
         position: absolute;
         left: calc(100% + 4px);
         top: -4px;
-        background: rgba(248, 250, 252, 0.92);
-        -webkit-backdrop-filter: blur(22px) saturate(1.3);
-        backdrop-filter: blur(22px) saturate(1.3);
-        border: 1px solid rgba(255, 255, 255, 0.74);
-        box-shadow:
+        background: var(--submenu-bg, rgba(248, 250, 252, 0.92));
+        -webkit-backdrop-filter: var(--menu-backdrop, blur(22px) saturate(1.3));
+        backdrop-filter: var(--menu-backdrop, blur(22px) saturate(1.3));
+        border: 1px solid var(--menu-border, rgba(255, 255, 255, 0.74));
+        box-shadow: var(--menu-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.68),
-            0 10px 26px rgba(25, 41, 55, 0.18);
+            0 10px 26px rgba(25, 41, 55, 0.18));
         border-radius: 7px;
         padding: 4px;
         min-width: 172px;
@@ -233,9 +233,9 @@
     .slot-badge {
         font-size: 10.5px;
         font-weight: 600;
-        color: #4b637a;
-        background: rgba(140, 170, 200, 0.16);
-        border: 1px solid rgba(140, 170, 200, 0.32);
+        color: var(--submenu-badge-text, #4b637a);
+        background: var(--submenu-badge-bg, rgba(140, 170, 200, 0.16));
+        border: 1px solid var(--submenu-badge-border, rgba(140, 170, 200, 0.32));
         border-radius: 3px;
         padding: 1px 4px;
         line-height: 1.2;
@@ -244,13 +244,13 @@
 
     .slot-text {
         font-weight: 550;
-        color: #1e293b;
+        color: var(--text-strong, #1e293b);
         flex-shrink: 0;
     }
 
     .slot-status {
         margin-left: auto;
-        color: #55697a;
+        color: var(--submenu-status-text, #55697a);
         font-size: 11.5px;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -259,13 +259,13 @@
     }
 
     .slot-status.is-empty {
-        color: #94a3b8;
+        color: var(--text-muted, #94a3b8);
         font-style: italic;
     }
     
     .menu-divider {
         height: 1px;
-        background: rgba(0,0,0,0.08);
+        background: var(--menu-divider, rgba(0,0,0,0.08));
         margin: 4px 0;
     }
 </style>

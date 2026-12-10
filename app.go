@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"quick-clip/internal"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -355,6 +356,20 @@ func (a *App) SetFontSizeLevel(level int) {
 	}
 }
 
+// SetTheme 设置并持久化界面主题 ID
+func (a *App) SetTheme(theme string) {
+	theme = strings.TrimSpace(theme)
+	if theme == "" {
+		theme = "default"
+	}
+	if a.config != nil {
+		a.config.Appearance.Theme = theme
+		if a.configManager != nil {
+			_ = a.configManager.Save(a.config)
+		}
+	}
+}
+
 // GetConfig 供前端获取当前配置
 func (a *App) GetConfig() *internal.Config {
 	return a.config
@@ -362,6 +377,13 @@ func (a *App) GetConfig() *internal.Config {
 
 // UpdateConfig 供前端更新配置, 存在写入操作
 func (a *App) UpdateConfig(newCfg *internal.Config) string {
+	if newCfg == nil {
+		return "invalid config: nil"
+	}
+	newCfg.Appearance.Theme = strings.TrimSpace(newCfg.Appearance.Theme)
+	if newCfg.Appearance.Theme == "" {
+		newCfg.Appearance.Theme = "default"
+	}
 	a.config = newCfg
 	err := a.configManager.Save(newCfg)
 	if err != nil {

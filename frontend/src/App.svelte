@@ -17,6 +17,7 @@
     }
     import { EnterSettingsMode, GetConfig, GetContent, SaveContent, ExitSettingsMode, ToggleWindow, HideWindow, GetContextSuggestions, GetContextSlots, PinSlot, UnpinSlot, RecordItemUsage, RemoveItemUsage } from '../wailsjs/go/main/App'; 
     import { applyFontSizeLevel } from './fontSize';
+    import { applyTheme, DEFAULT_THEME_ID } from './themes';
     import { LogInfo, EventsOn } from '../wailsjs/runtime';
     import TreeItem from './components/TreeItem.svelte';
     import Setting from './components/Setting.svelte';
@@ -328,6 +329,7 @@
         try {
             const cfg = await GetConfig();
             syncCapsuleShortcutsFromConfig(cfg);
+            applyTheme(cfg?.appearance?.theme || DEFAULT_THEME_ID);
         } catch (e) {}
     }
 
@@ -405,6 +407,7 @@
             if (cfg && cfg.appearance && cfg.appearance.fontSizeLevel) {
                 applyFontSizeLevel(cfg.appearance.fontSizeLevel);
             }
+            applyTheme(cfg?.appearance?.theme || DEFAULT_THEME_ID);
             const rawData = await GetContent();
             data = normalizeTree(rawData);
             await loadSuggestions();
@@ -1036,15 +1039,15 @@
     .app-container {
         width: 100%;
         height: 100%;
-        background: rgba(248, 250, 252, 0.68);
-        -webkit-backdrop-filter: blur(28px) saturate(1.28);
-        backdrop-filter: blur(28px) saturate(1.28);
-        border: 1px solid rgba(255, 255, 255, 0.68);
-        border-radius: 8px;
-        box-shadow:
+        background: var(--app-bg, rgba(248, 250, 252, 0.68));
+        -webkit-backdrop-filter: var(--app-backdrop, blur(28px) saturate(1.28));
+        backdrop-filter: var(--app-backdrop, blur(28px) saturate(1.28));
+        border: 1px solid var(--app-border, rgba(255, 255, 255, 0.68));
+        border-radius: var(--app-radius, 8px);
+        box-shadow: var(--app-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.72),
             inset 0 0 0 1px rgba(99, 119, 139, 0.06),
-            0 8px 24px rgba(25, 38, 52, 0.16);
+            0 8px 24px rgba(25, 38, 52, 0.16));
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -1053,11 +1056,11 @@
 
     .sticky-header {
         flex-shrink: 0;
-        background: rgba(244, 248, 251, 0.52);
-        -webkit-backdrop-filter: blur(24px) saturate(1.35);
-        backdrop-filter: blur(24px) saturate(1.35);
-        border-bottom: 1px solid rgba(74, 96, 116, 0.1);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+        background: var(--header-bg, rgba(244, 248, 251, 0.52));
+        -webkit-backdrop-filter: var(--header-backdrop, blur(24px) saturate(1.35));
+        backdrop-filter: var(--header-backdrop, blur(24px) saturate(1.35));
+        border-bottom: 1px solid var(--header-border, rgba(74, 96, 116, 0.1));
+        box-shadow: var(--header-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.62));
         padding: 8px 10px 4px;
         z-index: 10;
     }
@@ -1075,7 +1078,7 @@
         gap: 6px;
         margin-top: 6px;
         padding-top: 5px;
-        border-top: 1px solid rgba(71, 85, 105, 0.09);
+        border-top: 1px solid var(--divider-subtle, rgba(71, 85, 105, 0.09));
     }
 
     .suggestion-tag {
@@ -1089,13 +1092,13 @@
         box-sizing: border-box;
         font-size: 11px;
         font-weight: 600;
-        color: #475569;
-        background: rgba(71, 85, 105, 0.06);
-        border: 1px solid rgba(71, 85, 105, 0.12);
+        color: var(--tag-text, #475569);
+        background: var(--tag-bg, rgba(71, 85, 105, 0.06));
+        border: 1px solid var(--tag-border, rgba(71, 85, 105, 0.12));
         border-radius: 6px;
         user-select: none;
         padding: 4px 0;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        box-shadow: var(--tag-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.6));
     }
 
     .suggestion-tag span {
@@ -1117,7 +1120,7 @@
         gap: 6px;
         height: var(--app-chip-height, 24px);
         padding: 0 8px;
-        border-radius: 6px;
+        border-radius: var(--slot-radius, 6px);
         font-size: var(--app-font-size, 13px);
         width: 100%;
         box-sizing: border-box;
@@ -1134,68 +1137,68 @@
 
     /* 手动固定项 (Pinned): 纯净白底、实体高光微光、细线边框、图钉图标 */
     .slot-item.pinned {
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(100, 135, 175, 0.42);
-        color: #0f172a;
+        background: var(--slot-pinned-bg, rgba(255, 255, 255, 0.92));
+        border: 1px solid var(--slot-pinned-border, rgba(100, 135, 175, 0.42));
+        color: var(--slot-pinned-text, #0f172a);
         font-weight: 550;
         cursor: pointer;
-        box-shadow:
+        box-shadow: var(--slot-pinned-shadow,
             inset 0 1px 0 #ffffff,
-            0 1px 3px rgba(15, 23, 42, 0.05);
+            0 1px 3px rgba(15, 23, 42, 0.05));
     }
 
     .slot-item.pinned:hover {
-        background: #ffffff;
-        border-color: rgba(70, 115, 165, 0.65);
-        box-shadow:
+        background: var(--slot-pinned-hover-bg, #ffffff);
+        border-color: var(--slot-pinned-hover-border, rgba(70, 115, 165, 0.65));
+        box-shadow: var(--slot-pinned-hover-shadow,
             inset 0 1px 0 #ffffff,
-            0 2px 7px rgba(15, 23, 42, 0.08);
+            0 2px 7px rgba(15, 23, 42, 0.08));
     }
 
     .slot-pin-svg {
         flex-shrink: 0;
-        color: #2563eb;
+        color: var(--accent-color, #2563eb);
         opacity: 0.95;
     }
 
     /* 自动高频项 (Auto): 半透明磨砂、无图标、标准字重 */
     .slot-item.auto {
-        background: rgba(255, 255, 255, 0.64);
-        border: 1px solid rgba(148, 163, 184, 0.28);
-        color: #1e293b;
+        background: var(--slot-auto-bg, rgba(255, 255, 255, 0.64));
+        border: 1px solid var(--slot-auto-border, rgba(148, 163, 184, 0.28));
+        color: var(--slot-auto-text, #1e293b);
         font-weight: 500;
         cursor: pointer;
-        box-shadow:
+        box-shadow: var(--slot-auto-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.9),
-            0 1px 2px rgba(15, 23, 42, 0.03);
+            0 1px 2px rgba(15, 23, 42, 0.03));
     }
 
     .slot-item.auto:hover {
-        background: rgba(255, 255, 255, 0.92);
-        border-color: rgba(100, 116, 139, 0.38);
-        color: #0f172a;
-        box-shadow:
+        background: var(--slot-auto-hover-bg, rgba(255, 255, 255, 0.92));
+        border-color: var(--slot-auto-hover-border, rgba(100, 116, 139, 0.38));
+        color: var(--slot-auto-hover-text, #0f172a);
+        box-shadow: var(--slot-auto-hover-shadow,
             inset 0 1px 0 #ffffff,
-            0 2px 6px rgba(15, 23, 42, 0.06);
+            0 2px 6px rgba(15, 23, 42, 0.06));
     }
 
     /* 空槽 (Empty): 浅灰虚线边框、半透明文字、加号提示 */
     .slot-item.empty {
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px dashed rgba(148, 163, 184, 0.38);
-        color: #94a3b8;
+        background: var(--slot-empty-bg, rgba(255, 255, 255, 0.16));
+        border: 1px dashed var(--slot-empty-border, rgba(148, 163, 184, 0.38));
+        color: var(--text-muted, #94a3b8);
         cursor: default;
     }
 
     .slot-empty-svg {
         flex-shrink: 0;
-        color: #94a3b8;
+        color: var(--text-muted, #94a3b8);
         opacity: 0.75;
     }
 
     .empty-label {
         font-style: italic;
-        color: #94a3b8 !important;
+        color: var(--text-muted, #94a3b8) !important;
         font-weight: 400 !important;
     }
 
@@ -1227,35 +1230,35 @@
     }
 
     .slot-badge.shortcut-badge {
-        border: 1px solid rgba(140, 170, 200, 0.45);
-        border-bottom: 1.5px solid rgba(110, 145, 180, 0.68);
-        background: #ffffff;
-        color: #1a4266;
-        box-shadow:
+        border: 1px solid var(--kbd-border, rgba(140, 170, 200, 0.45));
+        border-bottom: 1.5px solid var(--kbd-border-bottom, rgba(110, 145, 180, 0.68));
+        background: var(--kbd-bg, #ffffff);
+        color: var(--kbd-text, #1a4266);
+        box-shadow: var(--kbd-shadow,
             0 1px 2px rgba(25, 45, 70, 0.06),
-            inset 0 1px 0 #ffffff;
+            inset 0 1px 0 #ffffff);
     }
 
     .slot-item.pinned .slot-badge.shortcut-badge {
-        border-color: rgba(37, 99, 235, 0.42);
-        border-bottom-color: rgba(29, 78, 216, 0.7);
-        color: #1d4ed8;
+        border-color: var(--kbd-pinned-border, rgba(37, 99, 235, 0.42));
+        border-bottom-color: var(--kbd-pinned-border-bottom, rgba(29, 78, 216, 0.7));
+        color: var(--kbd-pinned-text, #1d4ed8);
     }
 
     .slot-badge.enter-badge {
-        border: 1px solid rgba(140, 170, 200, 0.45);
-        border-bottom: 1.5px solid rgba(110, 145, 180, 0.68);
-        background: #ffffff;
-        color: #1a4266;
-        box-shadow:
+        border: 1px solid var(--kbd-border, rgba(140, 170, 200, 0.45));
+        border-bottom: 1.5px solid var(--kbd-border-bottom, rgba(110, 145, 180, 0.68));
+        background: var(--kbd-bg, #ffffff);
+        color: var(--kbd-text, #1a4266);
+        box-shadow: var(--kbd-shadow,
             0 1px 2px rgba(25, 45, 70, 0.06),
-            inset 0 1px 0 #ffffff;
+            inset 0 1px 0 #ffffff);
     }
 
     .slot-badge.empty-badge {
-        border: 1px dashed rgba(148, 163, 184, 0.32);
+        border: 1px dashed var(--slot-empty-badge-border, rgba(148, 163, 184, 0.32));
         background: transparent;
-        color: #94a3b8;
+        color: var(--text-muted, #94a3b8);
         opacity: 0.75;
     }
 
@@ -1272,31 +1275,31 @@
     .search-input {
         width: 100%;
         height: 26px;
-        border: 1px solid rgba(255, 255, 255, 0.72);
-        background: rgba(255, 255, 255, 0.46);
+        border: 1px solid var(--input-border, rgba(255, 255, 255, 0.72));
+        background: var(--input-bg, rgba(255, 255, 255, 0.46));
         border-radius: 6px;
         padding: 0 9px;
-        color: #263442;
+        color: var(--input-text, #263442);
         font-family: inherit;
         font-size: var(--app-font-size, 13px);
         outline: none;
-        box-shadow:
+        box-shadow: var(--input-shadow,
             inset 0 0 0 1px rgba(75, 98, 119, 0.07),
-            0 1px 3px rgba(32, 48, 63, 0.06);
+            0 1px 3px rgba(32, 48, 63, 0.06));
         transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .search-input::placeholder {
-        color: rgba(62, 78, 94, 0.55);
+        color: var(--input-placeholder, rgba(62, 78, 94, 0.55));
     }
 
     .search-input:focus {
-        background: rgba(255, 255, 255, 0.72);
-        border-color: rgba(111, 183, 220, 0.58);
-        box-shadow:
+        background: var(--input-focus-bg, rgba(255, 255, 255, 0.72));
+        border-color: var(--input-focus-border, rgba(111, 183, 220, 0.58));
+        box-shadow: var(--input-focus-shadow,
             inset 0 0 0 1px rgba(255, 255, 255, 0.55),
             0 0 0 2px rgba(73, 156, 201, 0.13),
-            0 3px 10px rgba(35, 81, 108, 0.08);
+            0 3px 10px rgba(35, 81, 108, 0.08));
     }
 
     .action-wrapper {
@@ -1304,28 +1307,28 @@
     }
 
     .icon-btn {
-        background: rgba(255, 255, 255, 0.22);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: var(--icon-btn-bg, rgba(255, 255, 255, 0.22));
+        border: 1px solid var(--icon-btn-border, rgba(255, 255, 255, 0.5));
         border-radius: 6px;
         width: 26px;
         height: 26px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #536475;
+        color: var(--icon-btn-color, #536475);
         cursor: pointer;
-        box-shadow: inset 0 0 0 1px rgba(74, 97, 117, 0.04);
+        box-shadow: var(--icon-btn-shadow, inset 0 0 0 1px rgba(74, 97, 117, 0.04));
         transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
         padding: 0;
     }
 
     .icon-btn:hover {
-        background: rgba(226, 242, 250, 0.72);
-        border-color: rgba(255, 255, 255, 0.82);
-        color: #236b96;
-        box-shadow:
+        background: var(--icon-btn-hover-bg, rgba(226, 242, 250, 0.72));
+        border-color: var(--icon-btn-hover-border, rgba(255, 255, 255, 0.82));
+        color: var(--icon-btn-hover-color, #236b96);
+        box-shadow: var(--icon-btn-hover-shadow,
             inset 0 0 0 1px rgba(77, 151, 190, 0.12),
-            0 2px 8px rgba(31, 80, 107, 0.1);
+            0 2px 8px rgba(31, 80, 107, 0.1));
     }
 
     .icon-btn svg {
@@ -1338,10 +1341,10 @@
         align-items: center;
         gap: 4px;
         padding: 2px 6px 2px 4px;
-        border: 1px solid rgba(255, 255, 255, 0.56);
+        border: 1px solid var(--paste-toggle-border, rgba(255, 255, 255, 0.56));
         border-radius: 20px;
-        background: rgba(255, 255, 255, 0.28);
-        box-shadow: inset 0 0 0 1px rgba(71, 94, 115, 0.045);
+        background: var(--paste-toggle-bg, rgba(255, 255, 255, 0.28));
+        box-shadow: var(--paste-toggle-shadow, inset 0 0 0 1px rgba(71, 94, 115, 0.045));
         cursor: pointer;
         user-select: none;
         outline: none;
@@ -1357,15 +1360,15 @@
     .paste-toggle:hover {
         gap: 8px;
         padding: 2px 8px 2px 10px;
-        background: rgba(255, 255, 255, 0.65);
-        border-color: rgba(255, 255, 255, 0.86);
-        box-shadow:
+        background: var(--paste-toggle-hover-bg, rgba(255, 255, 255, 0.65));
+        border-color: var(--paste-toggle-hover-border, rgba(255, 255, 255, 0.86));
+        box-shadow: var(--paste-toggle-hover-shadow,
             inset 0 0 0 1px rgba(72, 139, 177, 0.09),
-            0 2px 8px rgba(29, 68, 91, 0.08);
+            0 2px 8px rgba(29, 68, 91, 0.08));
     }
 
     .paste-toggle:focus-visible {
-        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+        box-shadow: var(--paste-toggle-focus-shadow, 0 0 0 2px rgba(59, 130, 246, 0.25));
         transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
     }
 
@@ -1383,27 +1386,27 @@
         display: inline-block;
         font-weight: 500;
         font-size: 12px;
-        color: #666;
+        color: var(--paste-toggle-label, #666);
         white-space: nowrap;
         transition: color 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
     }
 
     .paste-toggle.active .toggle-label {
-        color: #2563eb;
+        color: var(--paste-toggle-active-label, #2563eb);
     }
 
     .toggle-indicator {
         position: relative;
         width: 28px;
         height: 14px;
-        background: #d1d5db;
+        background: var(--paste-toggle-track, #d1d5db);
         border-radius: 14px;
         transition: background 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         flex-shrink: 0;
     }
 
     .paste-toggle.active .toggle-indicator {
-        background: #93c5fd;
+        background: var(--paste-toggle-active-track, #93c5fd);
     }
 
     .toggle-dot {
@@ -1412,29 +1415,29 @@
         left: 2px;
         width: 10px;
         height: 10px;
-        background: #fff;
+        background: var(--paste-toggle-dot, #fff);
         border-radius: 50%;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        box-shadow: var(--paste-toggle-dot-shadow, 0 1px 2px rgba(0,0,0,0.15));
         transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .paste-toggle.active .toggle-dot {
         transform: translateX(14px);
-        background: #3b82f6;
-        box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3);
+        background: var(--paste-toggle-active-dot, #3b82f6);
+        box-shadow: var(--paste-toggle-active-dot-shadow, 0 1px 3px rgba(59, 130, 246, 0.3));
     }
 
     .dropdown-menu {
         position: absolute;
         top: 30px;
         right: 0;
-        background: rgba(248, 250, 252, 0.82);
-        -webkit-backdrop-filter: blur(22px) saturate(1.3);
-        backdrop-filter: blur(22px) saturate(1.3);
-        border: 1px solid rgba(255, 255, 255, 0.72);
-        box-shadow:
+        background: var(--menu-bg, rgba(248, 250, 252, 0.82));
+        -webkit-backdrop-filter: var(--menu-backdrop, blur(22px) saturate(1.3));
+        backdrop-filter: var(--menu-backdrop, blur(22px) saturate(1.3));
+        border: 1px solid var(--menu-border, rgba(255, 255, 255, 0.72));
+        box-shadow: var(--menu-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.65),
-            0 8px 22px rgba(27, 43, 57, 0.17);
+            0 8px 22px rgba(27, 43, 57, 0.17));
         border-radius: 7px;
         padding: 4px;
         min-width: 120px;
@@ -1449,21 +1452,21 @@
         border: none;
         padding: 6px 12px;
         font-size: 13px;
-        color: #333;
+        color: var(--menu-item-text, #333);
         border-radius: 4px;
         cursor: pointer;
         transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .dropdown-menu button:hover {
-        background: rgba(213, 235, 247, 0.76);
-        color: #215f82;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+        background: var(--menu-item-hover-bg, rgba(213, 235, 247, 0.76));
+        color: var(--menu-item-hover-text, #215f82);
+        box-shadow: var(--menu-item-hover-shadow, inset 0 0 0 1px rgba(255, 255, 255, 0.58));
     }
 
     .dropdown-divider {
         height: 1px;
-        background: rgba(74, 96, 116, 0.12);
+        background: var(--menu-divider, rgba(74, 96, 116, 0.12));
         margin: 4px 2px;
     }
 
@@ -1484,22 +1487,22 @@
     }
 
     .content-scrollable::-webkit-scrollbar-thumb {
-        background: rgba(30, 41, 59, 0.08);
+        background: var(--scrollbar-thumb, rgba(30, 41, 59, 0.08));
         border-radius: 2px;
         transition: background-color 0.2s ease;
     }
 
     .content-scrollable:hover::-webkit-scrollbar-thumb {
-        background: rgba(30, 41, 59, 0.16);
+        background: var(--scrollbar-thumb-hover-container, rgba(30, 41, 59, 0.16));
     }
 
     .content-scrollable::-webkit-scrollbar-thumb:hover {
-        background: rgba(30, 41, 59, 0.25);
+        background: var(--scrollbar-thumb-hover, rgba(30, 41, 59, 0.25));
     }
 
     .empty-state {
         text-align: center;
-        color: #999;
+        color: var(--empty-state-text, #999);
         margin-top: 40px;
         font-size: 13px;
     }
@@ -1513,39 +1516,39 @@
 
 
     .search-results-overlay {
-        background: rgba(255, 255, 255, 0.16);
+        background: var(--search-overlay-bg, rgba(255, 255, 255, 0.16));
         min-height: 100%;
         padding-top: 5px;
     }
 
     .search-result-item {
         padding: 8px 15px;
-        border-bottom: 1px solid rgba(0,0,0,0.03);
+        border-bottom: 1px solid var(--search-item-border, rgba(0,0,0,0.03));
         cursor: pointer;
         transition: all 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
     }
 
     .search-result-item:hover {
-        background: rgba(224, 239, 248, 0.58);
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        background: var(--search-item-hover-bg, rgba(224, 239, 248, 0.58));
+        box-shadow: var(--search-item-hover-shadow, inset 0 0 0 1px rgba(255, 255, 255, 0.5));
     }
 
     .result-path {
         font-size: 10px;
-        color: #999;
+        color: var(--search-path-text, #999);
         margin-bottom: 2px;
     }
 
     .result-name {
         font-size: 13px;
         font-weight: 500;
-        color: #333;
+        color: var(--search-name-text, #333);
     }
 
     .no-results {
         padding: 20px;
         text-align: center;
-        color: #999;
+        color: var(--empty-state-text, #999);
         font-size: 13px;
     }
 </style>

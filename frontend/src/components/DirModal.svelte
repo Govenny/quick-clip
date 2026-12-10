@@ -73,9 +73,9 @@
     .modal-overlay {
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(215, 225, 233, 0.28);
-        -webkit-backdrop-filter: blur(8px) saturate(1.12);
-        backdrop-filter: blur(8px) saturate(1.12);
+        background: var(--modal-overlay-bg, rgba(215, 225, 233, 0.28));
+        -webkit-backdrop-filter: var(--modal-overlay-backdrop, blur(8px) saturate(1.12));
+        backdrop-filter: var(--modal-overlay-backdrop, blur(8px) saturate(1.12));
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -84,14 +84,14 @@
     }
 
     .modal-box {
-        background: rgba(249, 251, 252, 0.86);
-        -webkit-backdrop-filter: blur(26px) saturate(1.25);
-        backdrop-filter: blur(26px) saturate(1.25);
+        background: var(--modal-bg, rgba(249, 251, 252, 0.86));
+        -webkit-backdrop-filter: var(--modal-backdrop, blur(26px) saturate(1.25));
+        backdrop-filter: var(--modal-backdrop, blur(26px) saturate(1.25));
         border-radius: 8px;
-        box-shadow:
+        box-shadow: var(--modal-shadow,
             inset 0 1px 0 rgba(255, 255, 255, 0.72),
-            0 14px 38px rgba(24, 39, 52, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.72);
+            0 14px 38px rgba(24, 39, 52, 0.2));
+        border: 1px solid var(--modal-border, rgba(255, 255, 255, 0.72));
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -103,20 +103,24 @@
     }
 
     .modal-box.compact input {
-        border: 1px solid #eee;
+        border: 1px solid var(--modal-input-border, #eee);
         border-radius: 4px;
         padding: 6px 10px;
-        background: #f9f9f9;
+        background: var(--modal-input-bg, #f9f9f9);
         font-size: 13px;
         width: 100%;
         box-sizing: border-box;
         outline: none;
-        color: #293b4a;
+        color: var(--modal-input-text, #293b4a);
         transition: all 0.18s ease;
     }
 
+    .modal-box.compact input::placeholder {
+        color: var(--input-placeholder, rgba(62, 78, 94, 0.55));
+    }
+
     .modal-box.compact input:focus {
-        background: #fff;
-        border-color: #3b82f6;
+        background: var(--modal-input-focus-bg, #fff);
+        border-color: var(--modal-input-focus-border, #3b82f6);
     }
 </style>

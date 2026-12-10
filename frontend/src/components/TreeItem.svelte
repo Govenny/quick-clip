@@ -236,15 +236,15 @@
 		margin: 1px 0;
 		background: transparent;
 		border: none;
-		border-radius: 4px;
+		border-radius: var(--tree-item-radius, 4px);
 		cursor: pointer;
 		min-height: var(--app-item-line-height, 28px);
 		font-size: var(--app-font-size, 13px);
-		color: #333;
+		color: var(--tree-item-text, #333);
 		text-align: left;
 		outline: none;
 		user-select: none;
-		box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.045);
+		box-shadow: inset 0 -1px 0 var(--tree-item-divider, rgba(0, 0, 0, 0.045));
 		transition: background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 	}
 
@@ -257,13 +257,13 @@
 
 	.dragging {
 		opacity: 0.4;
-		background: #f5f5f5;
+		background: var(--tree-dragging-bg, #f5f5f5);
 		transition: opacity 0.3s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
 	}
 
 	.folder-btn.drop-inside {
-		background-color: rgba(71, 94, 117, 0.15) !important;
-		color: #1e293b;
+		background-color: var(--tree-drop-inside-bg, rgba(71, 94, 117, 0.15)) !important;
+		color: var(--tree-drop-inside-text, #1e293b);
 		transition: background-color 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
 	}
 
@@ -275,7 +275,7 @@
 		left: 0;
 		right: 0;
 		height: 2px;
-		background: #5b7a9c;
+		background: var(--tree-drop-line, #5b7a9c);
 		z-index: 10;
 		pointer-events: none;
 	}
@@ -288,35 +288,35 @@
 		left: 0;
 		right: 0;
 		height: 2px;
-		background: #5b7a9c;
+		background: var(--tree-drop-line, #5b7a9c);
 		z-index: 10;
 		pointer-events: none;
 	}
 
 	.folder-btn:hover,
 	.item-line:hover {
-		background-color: rgba(232, 239, 247, 0.75);
-		box-shadow:
+		background-color: var(--tree-item-hover-bg, rgba(232, 239, 247, 0.75));
+		box-shadow: var(--tree-item-hover-shadow,
 			inset 0 0 0 1px rgba(255, 255, 255, 0.9),
 			inset 0 -1px 0 rgba(91, 108, 128, 0.08),
-			0 2px 6px rgba(31, 41, 55, 0.06);
-		color: #1f2937;
+			0 2px 6px rgba(31, 41, 55, 0.06));
+		color: var(--tree-item-hover-text, #1f2937);
 	}
 
 	.folder-btn {
 		font-weight: 500;
-		color: #334155;
-		background: rgba(241, 245, 249, 0.32);
-		box-shadow:
+		color: var(--tree-folder-text, #334155);
+		background: var(--tree-folder-bg, rgba(241, 245, 249, 0.32));
+		box-shadow: var(--tree-folder-shadow,
 			inset 0 1px 0 rgba(255, 255, 255, 0.65),
-			inset 0 -1px 0 rgba(71, 85, 105, 0.06);
+			inset 0 -1px 0 rgba(71, 85, 105, 0.06));
 	}
 	.folder-btn:hover {
-		background-color: rgba(228, 236, 245, 0.65);
-		box-shadow:
+		background-color: var(--tree-folder-hover-bg, rgba(228, 236, 245, 0.65));
+		box-shadow: var(--tree-folder-hover-shadow,
 			inset 0 0 0 1px rgba(255, 255, 255, 0.88),
 			inset 0 -1px 0 rgba(71, 85, 105, 0.1),
-			0 2px 8px rgba(30, 41, 59, 0.06);
+			0 2px 8px rgba(30, 41, 59, 0.06));
 	}
 	.folder-icon {
 		display: inline-flex;
@@ -328,33 +328,33 @@
 	.chevron {
 		width: 12px;
 		height: 12px;
-		color: #8c9dae;
+		color: var(--tree-chevron-color, #8c9dae);
 		flex-shrink: 0;
 		transform-origin: center;
 		transition: transform 0.2s cubic-bezier(0.34, 1.3, 0.64, 1), color 0.18s ease;
 	}
 	.chevron.expanded {
 		transform: rotate(90deg);
-		color: #475e75;
+		color: var(--tree-chevron-expanded, #475e75);
 	}
 	.folder-svg {
 		width: 15px;
 		height: 15px;
-		color: #5a6f84;
-		fill: rgba(90, 111, 132, 0.08);
+		color: var(--tree-folder-icon, #5a6f84);
+		fill: var(--tree-folder-icon-fill, rgba(90, 111, 132, 0.08));
 		flex-shrink: 0;
 		transition: color 0.18s ease, fill 0.18s ease;
 	}
 	.folder-svg.open {
-		color: #475e75;
-		fill: rgba(71, 94, 117, 0.14);
+		color: var(--tree-folder-icon-open, #475e75);
+		fill: var(--tree-folder-icon-open-fill, rgba(71, 94, 117, 0.14));
 	}
 	.folder-btn:hover .chevron {
-		color: #3a5168;
+		color: var(--tree-chevron-hover, #3a5168);
 	}
 	.folder-btn:hover .folder-svg {
-		color: #3a5168;
-		fill: rgba(71, 94, 117, 0.18);
+		color: var(--tree-folder-icon-hover, #3a5168);
+		fill: var(--tree-folder-icon-hover-fill, rgba(71, 94, 117, 0.18));
 	}
 	.label {
 		flex: 1;
@@ -362,7 +362,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		margin-right: 8px;
-		color: #334155;
+		color: var(--tree-folder-text, #334155);
 		font-weight: 550;
 		letter-spacing: 0;
 		line-height: 1.4;
@@ -373,7 +373,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: #2f3b47;
+		color: var(--tree-key-text, #2f3b47);
 		margin-right: 6px;
 		font-weight: 500;
 		letter-spacing: 0;
@@ -382,10 +382,10 @@
 		flex: 0 0 auto;
 		margin-right: 6px;
 		padding: 1px 5px;
-		border: 1px solid rgba(148, 163, 184, 0.22);
+		border: 1px solid var(--multiline-border, rgba(148, 163, 184, 0.22));
 		border-radius: 3px;
-		background: rgba(226, 232, 240, 0.5);
-		color: #475569;
+		background: var(--multiline-bg, rgba(226, 232, 240, 0.5));
+		color: var(--multiline-text, #475569);
 		font-size: 10px;
 		font-weight: 500;
 		line-height: 14px;
@@ -397,7 +397,7 @@
 		margin-left: 10px;
 		padding-left: 10px;
 		box-sizing: border-box;
-		border-left: 1px solid rgba(0, 0, 0, 0.08);
+		border-left: 1px solid var(--tree-guide-line, rgba(0, 0, 0, 0.08));
 		list-style: none;
 	}
 	.drag-handle {
@@ -408,12 +408,12 @@
 		font-size: 12px;
 		transition: color 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
 	}
-	.folder-btn:hover .drag-handle, .item-line:hover .drag-handle { color: #bbb; }
-	.drag-handle:hover { color: #666 !important; }
+	.folder-btn:hover .drag-handle, .item-line:hover .drag-handle { color: var(--tree-drag-handle, #bbb); }
+	.drag-handle:hover { color: var(--tree-drag-handle-hover, #666) !important; }
 	.copied-indicator {
 		margin-left: auto;
 		padding-left: 8px;
-		color: #10b981;
+		color: var(--success-color, #10b981);
 		font-size: 11px;
 		animation: fadeIn 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
 	}

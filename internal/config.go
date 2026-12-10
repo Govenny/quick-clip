@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 type GeneralConfig struct {
@@ -19,8 +20,9 @@ type ShortcutsConfig struct {
 }
 
 type AppearanceConfig struct {
-	Opacity       uint8 `json:"opacity"`
-	FontSizeLevel int   `json:"fontSizeLevel"` // 1~5, 默认 2 (标准 13px)
+	Opacity       uint8  `json:"opacity"`
+	FontSizeLevel int    `json:"fontSizeLevel"` // 1~5, 默认 2 (标准 13px)
+	Theme         string `json:"theme"`         // 主题 ID, 默认 "default"
 }
 
 type WindowConfig struct {
@@ -72,6 +74,7 @@ func (m *ConfigManager) Load() (*Config, error) {
 			AppearanceConfig{
 				Opacity:       250,
 				FontSizeLevel: 2,
+				Theme:         "default",
 			},
 			WindowConfig{
 				Width:  420,
@@ -84,6 +87,10 @@ func (m *ConfigManager) Load() (*Config, error) {
 	err = json.Unmarshal(data, &config)
 	if config.Appearance.FontSizeLevel < 1 || config.Appearance.FontSizeLevel > 5 {
 		config.Appearance.FontSizeLevel = 2
+	}
+	config.Appearance.Theme = strings.TrimSpace(config.Appearance.Theme)
+	if config.Appearance.Theme == "" {
+		config.Appearance.Theme = "default"
 	}
 	if config.Shortcuts.Capsule1[1] == "" {
 		config.Shortcuts.Capsule1 = [2]string{"Alt", "1"}
