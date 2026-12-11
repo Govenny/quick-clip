@@ -67,7 +67,7 @@ export const THEMES = [
     },
     {
         id: 'optical-glass',
-        name: '澄境液玻',
+        name: '极简玻璃',
         description: '空气网格底色、同心白卡片、墨黑胶囊与克制翠绿信号',
         colorScheme: 'light',
         preview: {
@@ -82,7 +82,7 @@ export const THEMES = [
     },
     {
         id: 'silver-film',
-        name: '银盐相纸',
+        name: '富士相纸',
         description: '暖白相纸底色、哑光黑机身顶盖、胶片盒鲜绿与刻度红标',
         colorScheme: 'light',
         preview: {

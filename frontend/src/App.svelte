@@ -17,9 +17,10 @@
     }
     import { EnterSettingsMode, GetConfig, GetContent, SaveContent, ExitSettingsMode, ToggleWindow, HideWindow, GetContextSuggestions, GetContextSlots, PinSlot, UnpinSlot, RecordItemUsage, RemoveItemUsage } from '../wailsjs/go/main/App'; 
     import { applyFontSizeLevel } from './fontSize';
-    import { applyTheme, DEFAULT_THEME_ID } from './themes';
+    import { applyTheme, currentTheme, DEFAULT_THEME_ID } from './themes';
     import { LogInfo, EventsOn } from '../wailsjs/runtime';
     import TreeItem from './components/TreeItem.svelte';
+    import CameraDial from './components/CameraDial.svelte';
     import Setting from './components/Setting.svelte';
     import ContextMenu from './components/ContextMenu.svelte';
     import TextModal from './components/TextModal.svelte';
@@ -32,6 +33,7 @@
     let showMenu = false;
     let showSettings = false;
     let searchInput = null;
+    let contentScrollEl = null;
 
     // 3 个常用槽位状态 (Slot 1, 2, 3)
     let capsuleSlots = [
@@ -612,6 +614,8 @@
         }
     }
 
+    $: hasDialItems = searchQuery.trim() ? searchResults.length > 0 : data.length > 0;
+
     function handleSlotClick(slot) {
         if (!slot || slot.type === 'empty' || !slot.item) return;
         if (isProcessingPaste) return;
@@ -934,46 +938,51 @@
             {/if}
         </div>
         
-        <div class="content-scrollable">
-            {#if searchQuery.trim()}
-                <div class="search-results-overlay">
-                    {#if searchResults.length > 0}
-                        {#each searchResults as result}
-                            <div class="search-result-item" 
-                                on:click={() => handleSearchResultClick(result)}
-                                on:keydown={(e) => {
-                                    if (e.key === 'Enter') {
-                                        handleSearchResultClick(result);
-                                    }
-                                }}
-                            >
-                                <span class="liquid-sheen" aria-hidden="true"></span>
-                                <div class="result-path">{result.fullPath}</div>
-                                <div class="result-name">{result.name}</div>
-                            </div>
-                        {/each}
-                    {:else}
-                        <div class="no-results">No matches found</div>
-                    {/if}
-                </div>
-            {:else}
-                {#if data.length === 0}
-                    <div class="empty-state">No Items</div>
-                {:else}
-                    <ul class="tree-root">
-                        {#each data as node (node.id)}
-                            <TreeItem 
-                                {node}
-                                {expanded} 
-                                {toggleExpand} 
-                                {showContextMenu}
-                                onMoveNode={handleMoveNode}
-                                {autoPaste}
-                            />
-                        {/each}
-                    </ul>
-                {/if}
+        <div class="content-viewport">
+            {#if $currentTheme === 'silver-film'}
+                <CameraDial scrollEl={contentScrollEl} visible={hasDialItems} />
             {/if}
+            <div class="content-scrollable" bind:this={contentScrollEl}>
+                {#if searchQuery.trim()}
+                    <div class="search-results-overlay">
+                        {#if searchResults.length > 0}
+                            {#each searchResults as result}
+                                <div class="search-result-item" 
+                                    on:click={() => handleSearchResultClick(result)}
+                                    on:keydown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            handleSearchResultClick(result);
+                                        }
+                                    }}
+                                >
+                                    <span class="liquid-sheen" aria-hidden="true"></span>
+                                    <div class="result-path">{result.fullPath}</div>
+                                    <div class="result-name">{result.name}</div>
+                                </div>
+                            {/each}
+                        {:else}
+                            <div class="no-results">No matches found</div>
+                        {/if}
+                    </div>
+                {:else}
+                    {#if data.length === 0}
+                        <div class="empty-state">No Items</div>
+                    {:else}
+                        <ul class="tree-root">
+                            {#each data as node (node.id)}
+                                <TreeItem 
+                                    {node}
+                                    {expanded} 
+                                    {toggleExpand} 
+                                    {showContextMenu}
+                                    onMoveNode={handleMoveNode}
+                                    {autoPaste}
+                                />
+                            {/each}
+                        </ul>
+                    {/if}
+                {/if}
+            </div>
         </div>
     {/if}
 </div>
@@ -1505,12 +1514,23 @@
         margin: 4px 2px;
     }
 
+    .content-viewport {
+        flex: 1;
+        min-height: 0;
+        min-width: 0;
+        position: relative;
+        display: flex;
+        overflow: hidden;
+    }
+
     .content-scrollable {
         flex: 1;
+        height: 100%;
+        box-sizing: border-box;
         min-width: 0;
         overflow-x: hidden;
         overflow-y: auto;
-        padding: 4px 5px;
+        padding: var(--content-padding, 4px 5px);
     }
 
     .content-scrollable::-webkit-scrollbar {

@@ -1,4 +1,4 @@
-/* 银盐相纸主题：暖白相纸底色、哑光黑机械顶盖与滚花、胶片盒鲜绿结构块、刻度红标与无毛刺平涂质感 */
+/* 富士相纸主题：暖白相纸底色、哑光黑机械顶盖与滚花、胶片盒鲜绿结构块、刻度红标与无毛刺平涂质感 */
 :root[data-theme="silver-film"] {
     /* 基础与排版（中文走系统黑体/苹方，绝不混入等宽字体） */
     --theme-color-scheme: light;
@@ -90,14 +90,15 @@
     --slot-empty-border: #d6d2c8;
     --slot-empty-badge-border: #d6d2c8;
 
-    /* iOS 液态玻璃悬浮态（兼顾对焦框与绿色专注左条） */
+    /* iOS 液态玻璃悬浮态 */
     --glass-hover-bg: rgba(250, 248, 243, 0.82);
     --glass-hover-backdrop: blur(14px) saturate(1.35) brightness(1.02);
     --glass-hover-border: rgba(255, 255, 255, 0.86);
     --glass-hover-shadow:
         inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
-        inset 2px 0 0 #00995a,
-        0 6px 16px rgba(18, 18, 18, 0.09);
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.4),
+        0 6px 16px rgba(18, 18, 18, 0.09),
+        0 2px 5px rgba(18, 18, 18, 0.05);
     --glass-hover-sheen: linear-gradient(
         125deg,
         rgba(255, 255, 255, 0.65) 0%,
@@ -117,6 +118,7 @@
     --kbd-pinned-text: #00995a;
 
     /* 滚动条与搜索结果 */
+    --content-padding: 4px 10px 10px 18px;
     --scrollbar-thumb: rgba(18, 18, 18, 0.14);
     --scrollbar-thumb-hover-container: rgba(18, 18, 18, 0.24);
     --scrollbar-thumb-hover: rgba(18, 18, 18, 0.36);
@@ -124,7 +126,7 @@
     --search-overlay-bg: #f4f2ec;
     --search-item-border: #d6d2c8;
     --search-item-hover-bg: #eae7df;
-    --search-item-hover-shadow: inset 2px 0 0 #00995a;
+    --search-item-hover-shadow: none;
     --search-path-text: #8a8883;
     --search-name-text: #121212;
 
@@ -136,7 +138,7 @@
     --menu-item-text: #121212;
     --menu-item-hover-bg: #eae7df;
     --menu-item-hover-text: #121212;
-    --menu-item-hover-shadow: inset 2px 0 0 #00995a;
+    --menu-item-hover-shadow: none;
     --menu-divider: #d6d2c8;
     --submenu-badge-text: #4a4a47;
     --submenu-badge-bg: #eae7df;
@@ -152,7 +154,7 @@
     --tree-drop-inside-text: #121212;
     --tree-drop-line: #00995a;
     --tree-item-hover-bg: #eae7df;
-    --tree-item-hover-shadow: inset 2px 0 0 #00995a, inset 0 -1px 0 #d6d2c8;
+    --tree-item-hover-shadow: inset 0 -1px 0 #d6d2c8;
     --tree-item-hover-text: #121212;
     --tree-folder-text: #121212;
     --tree-folder-bg: #eae7df;
@@ -384,10 +386,6 @@
 }
 
 /* --- 列表与树节点：纸面细线分隔、纸板圆角目录、等宽行数标 --- */
-:root[data-theme="silver-film"] .content-scrollable {
-    padding: 4px 10px 10px;
-}
-
 :root[data-theme="silver-film"] .folder-btn {
     border-radius: 4px;
     border: 1px solid #d6d2c8;

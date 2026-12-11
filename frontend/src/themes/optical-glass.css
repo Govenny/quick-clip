@@ -1,4 +1,4 @@
-/* 澄境液玻主题：空气网格底色、同心白卡片、浮动玻璃控件、墨黑胶囊与克制翠绿确认信号 */
+/* 极简玻璃主题：空气网格底色、同心白卡片、浮动玻璃控件、墨黑胶囊与克制翠绿确认信号 */
 :root[data-theme="optical-glass"] {
     /* 基础与排版 */
     --theme-color-scheme: light;
@@ -131,6 +131,7 @@
     --paste-toggle-dot-shadow: 0 1px 2px rgba(17, 17, 20, 0.16);
     --paste-toggle-active-dot: #ffffff;
     --paste-toggle-active-dot-shadow: 0 1px 2px rgba(17, 17, 20, 0.22);
+    --content-padding: 6px 12px 12px;
     --scrollbar-thumb: rgba(17, 17, 20, 0.08);
     --scrollbar-thumb-hover-container: rgba(17, 17, 20, 0.16);
     --scrollbar-thumb-hover: rgba(17, 17, 20, 0.26);
@@ -379,10 +380,6 @@
 }
 
 /* --- Layer 1：主体列表卡片与搜索结果卡片 --- */
-:root[data-theme="optical-glass"] .content-scrollable {
-    padding: 6px 12px 12px;
-}
-
 :root[data-theme="optical-glass"] .tree-root {
     background: rgba(255, 255, 255, 0.91);
     border: 1px solid rgba(255, 255, 255, 0.92);
