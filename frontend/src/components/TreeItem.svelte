@@ -1,6 +1,5 @@
 <script>
-	import { slide } from "svelte/transition";
-	import { quartOut } from 'svelte/easing';
+	import { elasticSlide, elasticCollapse } from "../utils/transitions";
 	import { PasteAndHide, HideAndRestore, RecordItemUsage } from "../../wailsjs/go/main/App";
 
 	// props: 规范的树节点对象与全局操作回调
@@ -148,6 +147,7 @@
 			on:drop={handleDrop}
 			on:contextmenu={handleContextMenu}
 		>
+			<span class="liquid-sheen" aria-hidden="true"></span>
 			<span class="folder-icon" aria-hidden="true">
 				<svg class="chevron" class:expanded={expanded[node.id]} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 					<polyline points="9 18 15 12 9 6"></polyline>
@@ -170,7 +170,8 @@
 		{#if expanded[node.id] && node.children && node.children.length > 0}
 			<ul
 				class="nested-list"
-				transition:slide={{ duration: 280, easing: quartOut }}
+				in:elasticSlide|local={{ duration: 420 }}
+				out:elasticCollapse|local={{ duration: 230 }}
 			>
 				{#each node.children as subNode (subNode.id)}
 					<svelte:self
@@ -202,6 +203,7 @@
 			on:contextmenu={handleContextMenu}
 			title={typeof node.value === "string" ? node.value : ""}
 		>
+			<span class="liquid-sheen" aria-hidden="true"></span>
 			<span class="item-key" title={node.name}>{node.name}</span>
 			{#if typeof node.value === "string" && node.value.includes("\n")}
 				<span class="multiline-indicator" title={`Multiline content (${node.value.split("\n").length} lines)`}>
@@ -244,8 +246,16 @@
 		text-align: left;
 		outline: none;
 		user-select: none;
+		overflow: visible;
+		transform: translateY(0) scale(1, 1);
+		transform-origin: center center;
 		box-shadow: inset 0 -1px 0 var(--tree-item-divider, rgba(0, 0, 0, 0.045));
-		transition: background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+		transition:
+			transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 0.24s ease,
+			box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			color 0.2s ease,
+			backdrop-filter 0.24s ease;
 	}
 
 	.folder-btn:focus,
@@ -255,10 +265,58 @@
 		outline: none;
 	}
 
+	.folder-icon,
+	.label,
+	.item-key,
+	.multiline-indicator,
+	.copied-indicator,
+	.drag-handle {
+		position: relative;
+		z-index: 1;
+	}
+
+	.liquid-sheen {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		overflow: hidden;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.liquid-sheen::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--glass-hover-sheen, linear-gradient(
+			125deg,
+			rgba(255, 255, 255, 0.72) 0%,
+			rgba(255, 255, 255, 0.24) 36%,
+			rgba(255, 255, 255, 0.04) 64%,
+			rgba(255, 255, 255, 0.38) 100%
+		));
+		opacity: 0;
+		transform: translateX(-14%) scale(1.04);
+		transition:
+			opacity 0.28s ease,
+			transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.folder-btn:hover > .liquid-sheen::before,
+	.item-line:hover > .liquid-sheen::before {
+		opacity: 1;
+		transform: translateX(0%) scale(1);
+	}
+
 	.dragging {
 		opacity: 0.4;
 		background: var(--tree-dragging-bg, #f5f5f5);
 		transition: opacity 0.3s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+	}
+
+	.folder-btn.dragging:hover,
+	.item-line.dragging:hover {
+		transform: none;
 	}
 
 	.folder-btn.drop-inside {
@@ -295,12 +353,29 @@
 
 	.folder-btn:hover,
 	.item-line:hover {
-		background-color: var(--tree-item-hover-bg, rgba(232, 239, 247, 0.75));
-		box-shadow: var(--tree-item-hover-shadow,
-			inset 0 0 0 1px rgba(255, 255, 255, 0.9),
-			inset 0 -1px 0 rgba(91, 108, 128, 0.08),
-			0 2px 6px rgba(31, 41, 55, 0.06));
+		z-index: 3;
+		background-color: var(--glass-hover-bg, rgba(255, 255, 255, 0.72));
+		-webkit-backdrop-filter: var(--glass-hover-backdrop, blur(18px) saturate(1.65) brightness(1.03));
+		backdrop-filter: var(--glass-hover-backdrop, blur(18px) saturate(1.65) brightness(1.03));
+		box-shadow: var(--glass-hover-shadow,
+			inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+			inset 0 -1px 0.5px rgba(255, 255, 255, 0.42),
+			0 8px 20px rgba(20, 38, 58, 0.11),
+			0 2px 6px rgba(20, 38, 58, 0.06));
 		color: var(--tree-item-hover-text, #1f2937);
+		transform: translateY(-1px) scale(1.008, 1.038);
+		transition:
+			transform 0.44s cubic-bezier(0.34, 1.62, 0.64, 1),
+			background-color 0.22s ease,
+			box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			color 0.18s ease,
+			backdrop-filter 0.22s ease;
+	}
+
+	.folder-btn:active,
+	.item-line:active {
+		transform: translateY(0) scale(0.99, 0.972);
+		transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.folder-btn {
@@ -310,13 +385,6 @@
 		box-shadow: var(--tree-folder-shadow,
 			inset 0 1px 0 rgba(255, 255, 255, 0.65),
 			inset 0 -1px 0 rgba(71, 85, 105, 0.06));
-	}
-	.folder-btn:hover {
-		background-color: var(--tree-folder-hover-bg, rgba(228, 236, 245, 0.65));
-		box-shadow: var(--tree-folder-hover-shadow,
-			inset 0 0 0 1px rgba(255, 255, 255, 0.88),
-			inset 0 -1px 0 rgba(71, 85, 105, 0.1),
-			0 2px 8px rgba(30, 41, 59, 0.06));
 	}
 	.folder-icon {
 		display: inline-flex;
@@ -331,7 +399,7 @@
 		color: var(--tree-chevron-color, #8c9dae);
 		flex-shrink: 0;
 		transform-origin: center;
-		transition: transform 0.2s cubic-bezier(0.34, 1.3, 0.64, 1), color 0.18s ease;
+		transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease;
 	}
 	.chevron.expanded {
 		transform: rotate(90deg);

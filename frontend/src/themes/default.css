@@ -65,6 +65,23 @@
     --slot-empty-border: rgba(148, 163, 184, 0.38);
     --slot-empty-badge-border: rgba(148, 163, 184, 0.32);
 
+    /* iOS 液态玻璃悬浮态 */
+    --glass-hover-bg: rgba(255, 255, 255, 0.72);
+    --glass-hover-backdrop: blur(18px) saturate(1.65) brightness(1.03);
+    --glass-hover-border: rgba(255, 255, 255, 0.92);
+    --glass-hover-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.42),
+        0 8px 20px rgba(20, 38, 58, 0.11),
+        0 2px 6px rgba(20, 38, 58, 0.06);
+    --glass-hover-sheen: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.24) 36%,
+        rgba(255, 255, 255, 0.04) 64%,
+        rgba(255, 255, 255, 0.38) 100%
+    );
+
     /* 快捷键徽标 */
     --kbd-border: rgba(140, 170, 200, 0.45);
     --kbd-border-bottom: rgba(110, 145, 180, 0.68);

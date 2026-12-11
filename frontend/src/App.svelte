@@ -858,6 +858,7 @@
                                     on:contextmenu={(e) => handleCapsuleContextMenu(e, slot)}
                                     title={slot.item.value || ''}
                                 >
+                                    <span class="liquid-sheen" aria-hidden="true"></span>
                                     <svg class="slot-pin-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                         <line x1="12" y1="17" x2="12" y2="22"></line>
                                         <path d="M5 17h14v-2l-2-2V5h1V3H6v2h1v8l-2 2v2z"></path>
@@ -890,6 +891,7 @@
                                     on:contextmenu={(e) => handleCapsuleContextMenu(e, slot)}
                                     title={slot.item.value || ''}
                                 >
+                                    <span class="liquid-sheen" aria-hidden="true"></span>
                                     <!-- 自动频次不加符号 -->
                                     <span class="slot-title">{slot.item.name}</span>
                                     {#if activeSlotsCount === 1}
@@ -945,6 +947,7 @@
                                     }
                                 }}
                             >
+                                <span class="liquid-sheen" aria-hidden="true"></span>
                                 <div class="result-path">{result.fullPath}</div>
                                 <div class="result-name">{result.name}</div>
                             </div>
@@ -1115,6 +1118,7 @@
     }
 
     .slot-item {
+        position: relative;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -1127,12 +1131,27 @@
         text-align: left;
         outline: none;
         user-select: none;
-        transition: all 0.18s cubic-bezier(0.34, 1.4, 0.64, 1);
+        transform: translateY(0) scale(1, 1);
+        transform-origin: center center;
+        transition:
+            transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.24s ease,
+            border-color 0.24s ease,
+            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.2s ease,
+            backdrop-filter 0.24s ease;
     }
 
     .slot-item:focus,
     .slot-item:focus-visible {
         outline: none !important;
+    }
+
+    .slot-pin-svg,
+    .slot-title,
+    .slot-badge {
+        position: relative;
+        z-index: 1;
     }
 
     /* 手动固定项 (Pinned): 纯净白底、实体高光微光、细线边框、图钉图标 */
@@ -1145,14 +1164,6 @@
         box-shadow: var(--slot-pinned-shadow,
             inset 0 1px 0 #ffffff,
             0 1px 3px rgba(15, 23, 42, 0.05));
-    }
-
-    .slot-item.pinned:hover {
-        background: var(--slot-pinned-hover-bg, #ffffff);
-        border-color: var(--slot-pinned-hover-border, rgba(70, 115, 165, 0.65));
-        box-shadow: var(--slot-pinned-hover-shadow,
-            inset 0 1px 0 #ffffff,
-            0 2px 7px rgba(15, 23, 42, 0.08));
     }
 
     .slot-pin-svg {
@@ -1173,13 +1184,37 @@
             0 1px 2px rgba(15, 23, 42, 0.03));
     }
 
+    /* 胶囊悬浮态：iOS 液态玻璃折射高光 + 果冻弹起 */
+    .slot-item.pinned:hover,
     .slot-item.auto:hover {
-        background: var(--slot-auto-hover-bg, rgba(255, 255, 255, 0.92));
-        border-color: var(--slot-auto-hover-border, rgba(100, 116, 139, 0.38));
+        z-index: 3;
+        background: var(--glass-hover-bg, rgba(255, 255, 255, 0.72));
+        -webkit-backdrop-filter: var(--glass-hover-backdrop, blur(18px) saturate(1.65) brightness(1.03));
+        backdrop-filter: var(--glass-hover-backdrop, blur(18px) saturate(1.65) brightness(1.03));
+        border-color: var(--glass-hover-border, rgba(255, 255, 255, 0.92));
+        box-shadow: var(--glass-hover-shadow,
+            inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+            inset 0 -1px 0.5px rgba(255, 255, 255, 0.42),
+            0 8px 20px rgba(20, 38, 58, 0.11),
+            0 2px 6px rgba(20, 38, 58, 0.06));
+        transform: translateY(-1.5px) scale(1.014, 1.045);
+        transition:
+            transform 0.44s cubic-bezier(0.34, 1.62, 0.64, 1),
+            background-color 0.22s ease,
+            border-color 0.22s ease,
+            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.18s ease,
+            backdrop-filter 0.22s ease;
+    }
+
+    .slot-item.auto:hover {
         color: var(--slot-auto-hover-text, #0f172a);
-        box-shadow: var(--slot-auto-hover-shadow,
-            inset 0 1px 0 #ffffff,
-            0 2px 6px rgba(15, 23, 42, 0.06));
+    }
+
+    .slot-item.pinned:active,
+    .slot-item.auto:active {
+        transform: translateY(0) scale(0.988, 0.968);
+        transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* 空槽 (Empty): 浅灰虚线边框、半透明文字、加号提示 */
@@ -1475,7 +1510,7 @@
         min-width: 0;
         overflow-x: hidden;
         overflow-y: auto;
-        padding: 4px 0;
+        padding: 4px 5px;
     }
 
     .content-scrollable::-webkit-scrollbar {
@@ -1522,15 +1557,81 @@
     }
 
     .search-result-item {
+        position: relative;
         padding: 8px 15px;
+        border-radius: 6px;
         border-bottom: 1px solid var(--search-item-border, rgba(0,0,0,0.03));
         cursor: pointer;
-        transition: all 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+        transform: translateY(0) scale(1, 1);
+        transform-origin: center center;
+        transition:
+            transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.24s ease,
+            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            backdrop-filter 0.24s ease;
     }
 
     .search-result-item:hover {
-        background: var(--search-item-hover-bg, rgba(224, 239, 248, 0.58));
-        box-shadow: var(--search-item-hover-shadow, inset 0 0 0 1px rgba(255, 255, 255, 0.5));
+        z-index: 3;
+        background: var(--glass-hover-bg, rgba(255, 255, 255, 0.72));
+        -webkit-backdrop-filter: var(--glass-hover-backdrop, blur(18px) saturate(1.65) brightness(1.03));
+        backdrop-filter: var(--glass-hover-backdrop, blur(18px) saturate(1.65) brightness(1.03));
+        box-shadow: var(--glass-hover-shadow,
+            inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+            inset 0 -1px 0.5px rgba(255, 255, 255, 0.42),
+            0 8px 20px rgba(20, 38, 58, 0.11),
+            0 2px 6px rgba(20, 38, 58, 0.06));
+        transform: translateY(-1px) scale(1.008, 1.032);
+        transition:
+            transform 0.44s cubic-bezier(0.34, 1.62, 0.64, 1),
+            background-color 0.22s ease,
+            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            backdrop-filter 0.22s ease;
+    }
+
+    .search-result-item:active {
+        transform: translateY(0) scale(0.99, 0.975);
+        transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .result-path,
+    .result-name {
+        position: relative;
+        z-index: 1;
+    }
+
+    .liquid-sheen {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .liquid-sheen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--glass-hover-sheen, linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(255, 255, 255, 0.24) 36%,
+            rgba(255, 255, 255, 0.04) 64%,
+            rgba(255, 255, 255, 0.38) 100%
+        ));
+        opacity: 0;
+        transform: translateX(-14%) scale(1.04);
+        transition:
+            opacity 0.28s ease,
+            transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slot-item.pinned:hover > .liquid-sheen::before,
+    .slot-item.auto:hover > .liquid-sheen::before,
+    .search-result-item:hover > .liquid-sheen::before {
+        opacity: 1;
+        transform: translateX(0%) scale(1);
     }
 
     .result-path {
